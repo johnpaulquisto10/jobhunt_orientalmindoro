@@ -1,0 +1,66 @@
+
+/*
+    MIT License
+    
+    Copyright (c) 2025 Christian I. Cabrera || XianFire Framework
+    Mindoro State University - Philippines
+*/
+
+import express from "express";
+import { homePage } from "../controllers/homeController.js";
+import { loginPage, registerPage, forgotPasswordPage, dashboardPage, loginUser, registerUser, logoutUser } from "../controllers/authController.js";
+import { browseJobs, jobDetail, applyJobPage, submitApplication, toggleSaveJob } from "../controllers/jobController.js";
+import { jobseekerDashboard, viewApplications, viewSavedJobs, profilePage, updateProfile } from "../controllers/jobseekerController.js";
+import { employerDashboard, viewJobs, postJobPage, createJob, editJobPage, updateJob, deleteJob, viewApplicants, updateApplicationStatus, profilePage as employerProfilePage, updateProfile as employerUpdateProfile } from "../controllers/employerController.js";
+import { requireAuth, requireRole, loadUser, guestOnly } from "../middleware/auth.js";
+
+const router = express.Router();
+
+// Apply loadUser middleware to all routes
+router.use(loadUser);
+
+// Public Routes
+router.get("/", homePage);
+router.get("/login", guestOnly, loginPage);
+router.post("/login", loginUser);
+router.get("/register", guestOnly, registerPage);
+router.post("/register", registerUser);
+router.get("/forgot-password", guestOnly, forgotPasswordPage);
+router.get("/logout", logoutUser);
+
+// Job Browsing (Public)
+router.get("/jobs", browseJobs);
+router.get("/jobs/:id", jobDetail);
+
+// Protected Routes - General Dashboard
+router.get("/dashboard", requireAuth, dashboardPage);
+
+// Jobseeker Routes
+router.get("/jobseeker/dashboard", requireRole('jobseeker'), jobseekerDashboard);
+router.get("/jobseeker/profile", requireRole('jobseeker'), profilePage);
+router.post("/jobseeker/profile", requireRole('jobseeker'), updateProfile);
+router.get("/jobseeker/applications", requireRole('jobseeker'), viewApplications);
+router.get("/jobseeker/saved-jobs", requireRole('jobseeker'), viewSavedJobs);
+router.get("/jobs/:id/apply", requireRole('jobseeker'), applyJobPage);
+router.post("/jobs/:id/apply", requireRole('jobseeker'), submitApplication);
+router.post("/jobs/:id/save", requireRole('jobseeker'), toggleSaveJob);
+
+// Employer Routes
+router.get("/employer/dashboard", requireRole('employer'), employerDashboard);
+router.get("/employer/profile", requireRole('employer'), employerProfilePage);
+router.post("/employer/profile", requireRole('employer'), employerUpdateProfile);
+router.get("/employer/jobs", requireRole('employer'), viewJobs);
+router.get("/employer/post-job", requireRole('employer'), postJobPage);
+router.post("/employer/post-job", requireRole('employer'), createJob);
+router.get("/employer/jobs/:id/edit", requireRole('employer'), editJobPage);
+router.post("/employer/jobs/:id/edit", requireRole('employer'), updateJob);
+router.post("/employer/jobs/:id/delete", requireRole('employer'), deleteJob);
+router.get("/employer/applicants", requireRole('employer'), viewApplicants);
+router.post("/employer/applications/:id/update", requireRole('employer'), updateApplicationStatus);
+
+// Admin Routes (TODO: Implement)
+router.get("/admin/dashboard", requireRole('admin'), (req, res) => {
+  res.render("admin-dashboard", { title: "Admin Dashboard" });
+});
+
+export default router;

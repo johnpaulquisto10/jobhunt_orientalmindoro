@@ -1,0 +1,371 @@
+{{> navbar }}
+{{>head}}
+
+<div class="min-h-screen flex flex-col bg-gray-50">
+
+  <!-- HERO – Bottom-left text + compact search placement -->
+  <section class="relative min-h-screen flex items-end overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+
+      <img src="https://images.pexels.com/photos/33983447/pexels-photo-33983447.jpeg" alt="Oriental Mindoro sunrise"
+        class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 lg:px-12 pb-12">
+      <div class="max-w-3xl">
+        <!-- Bottom-left Hero Text -->
+        <h1 class="text-5xl md:text-6xl lg:text-7xl text-white drop-shadow-2xl leading-[1.05]">
+          <span class="font-serif italic font-light">Hanap Buhay</span><br>
+          <span class="text-yellow-400 font-bold">sa Oriental Mindoro</span>
+        </h1>
+
+        <p class="text-xl md:text-1xl text-white/90 mt-4 max-w-xl">
+          Libu-libong lokal na trabaho para sa mga Mindoreño.
+        </p>
+
+        <!-- Smaller Search Bar -->
+        <div class="mt-6 max-w-3xl">
+          <form onsubmit="handleSearch(event)"
+            class="bg-white/85 backdrop-blur-xl border border-white/30 rounded-full shadow-2xl p-2 flex flex-col md:flex-row items-center gap-2 transition-all hover:shadow-3xl">
+            <!-- Job Title -->
+            <div class="flex-1 relative">
+              <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input type="text" id="jobTitle" placeholder="Anong trabaho?"
+                class="w-full pl-12 pr-4 py-2.5 text-sm md:text-base font-medium text-gray-900 placeholder-gray-500 bg-transparent focus:outline-none rounded-full" />
+            </div>
+
+            <!-- Divider (desktop only) -->
+            <div class="hidden md:block w-px h-8 bg-gray-300"></div>
+
+            <!-- Location -->
+            <div class="flex-1 relative">
+              <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2" d="M17.657 16.243l-5.657 5.657-5.657-5.657a4 4 0 115.657-5.657l5.657 5.657z" />
+              </svg>
+              <select id="locationSelect"
+                class="w-full pl-12 pr-8 py-2.5 text-sm md:text-base font-medium text-gray-900 bg-transparent focus:outline-none rounded-full appearance-none cursor-pointer">
+                <option value="">Saan sa Mindoro?</option>
+              </select>
+              <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="3" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <!-- Search Button -->
+            <button type="submit"
+              class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-full p-3 md:p-4 shadow-lg transition-all duration-300 hover:shadow-xl flex-shrink-0">
+              <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FULL-BLEED CATEGORIES -->
+  <section class="py-20 md:py-32">
+    <div class="container mx-auto px-4 md:px-6 text-center">
+      <h2 class="text-3xl md:text-5xl font-medium text-gray-800 mb-12 md:mb-20">
+        Mga Oportunidad sa Mindoro
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 px-2 md:px-4">
+      <!-- Agrikultura, Turismo, Retail - unchanged -->
+      <a href="#"
+        class="group relative block rounded-[45px] overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-700 h-96 md:h-[95vh]">
+        <img src="https://images.pexels.com/photos/34768292/pexels-photo-34768292.jpeg"
+          alt="Magsasaka sa Oriental Mindoro"
+          class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-1000">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white">
+          <h3 class="text-3xl md:text-5xl font-medium leading-tight">Agrikultura<br>& Pagsasaka</h3>
+          <p class="text-lg md:text-2xl mt-3 opacity-90">180+ bakanteng trabaho</p>
+        </div>
+      </a>
+
+      <a href="#"
+        class="group relative block rounded-[45px] overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-700 h-96 md:h-[95vh]">
+        <img src="https://images.pexels.com/photos/9986235/pexels-photo-9986235.jpeg"
+          alt="Resort staff sa Puerto Galera"
+          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white">
+          <h3 class="text-3xl md:text-5xl font-medium leading-tight">Turismo &<br>Cousines</h3>
+          <p class="text-lg md:text-2xl mt-3 opacity-90">250+ trabaho sa industriya</p>
+        </div>
+      </a>
+
+      <a href="#"
+        class="group relative block rounded-[45px] overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-700 h-96 md:h-[95vh]">
+        <img src="https://images.pexels.com/photos/34981669/pexels-photo-34981669.jpeg"
+          alt="Tindera sa palengke ng Calapan"
+          class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-1000">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white">
+          <h3 class="text-3xl md:text-5xl font-medium leading-tight">Retail &<br>Palengke</h3>
+          <p class="text-lg md:text-2xl mt-3 opacity-90">170+ bakante ngayon</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest Jobs Section -->
+  <section class="py-20 px-6 bg-gray-50">
+    <div class="container mx-auto max-w-7xl">
+      <h2 class="text-4xl md:text-5xl font-medium text-center text-gray-800 mb-16">
+        Pinakabagong Trabaho sa Oriental Mindoro
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 max-w-7xl mx-auto px-4">
+        <!-- Job Cards - unchanged -->
+        <div class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/4057691/pexels-photo-4057691.jpeg"
+              class="w-full h-52 object-cover rounded-[30px] rounded-b-none">
+            <button
+              class="save-btn absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Resort Cooker</h3>
+            <p class="text-emerald-600 font-medium">Okaido Resort</p>
+            <p class="text-sm text-gray-500">Calapan • Full-time</p>
+            <p class="font-semibold mt-2">₱17,000–23,000/mo</p>
+          </div>
+        </div>
+
+
+        <div class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/7820321/pexels-photo-7820321.jpeg"
+              class="w-full h-52 object-cover rounded-[30px] rounded-b-none">
+            <button
+              class="save-btn absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Resort Receptionist</h3>
+            <p class="text-emerald-600 font-medium">Tamaraw Beach Resort</p>
+            <p class="text-sm text-gray-500">Puerto Galera • Full-time</p>
+            <p class="font-semibold mt-2">₱18,000–22,000/mo</p>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/1691180/pexels-photo-1691180.jpeg"
+              class="w-full h-52 object-cover rounded-[30px] rounded-b-none">
+            <button
+              class="save-btn absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Farmer</h3>
+            <p class="text-emerald-600 font-medium">Mangyan Coconut Plantation</p>
+            <p class="text-sm text-gray-500">Gloria • Full-time</p>
+            <p class="font-semibold mt-2">₱11,000–16,000/mo</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/7578975/pexels-photo-7578975.jpeg"
+              class="w-full h-52 object-cover rounded-[30px] rounded-b-none">
+            <button
+              class="save-btn absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Sales Lady / Salesman</h3>
+            <p class="text-emerald-600 font-medium">Robinsons Calapan</p>
+            <p class="text-sm text-gray-500">Calapan City • Part/Full</p>
+            <p class="font-semibold mt-2">₱610–800/araw + commission</p>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/8853536/pexels-photo-8853536.jpeg"
+              class="w-full h-52 object-cover rounded-[30px] rounded-b-none">
+            <button
+              class="save-btn absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Construction Foreman</h3>
+            <p class="text-emerald-600 font-medium">Mindoro Builders Corp</p>
+            <p class="text-sm text-gray-500">Pinamalayan • Project-based</p>
+            <p class="font-semibold mt-2">₱35,000–50,000/mo</p>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/2159144/pexels-photo-2159144.jpeg"
+              class="w-full h-52 object-cover rounded-[30px] rounded-b-none">
+            <button
+              class="save-btn absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Barista / Waiter</h3>
+            <p class="text-emerald-600 font-medium">Café Luisa</p>
+            <p class="text-sm text-gray-500">Puerto Galera • Full-time</p>
+            <p class="font-semibold mt-2">₱550/araw + tips</p>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- View All Jobs Button - NOW OPENS MODAL -->
+      <div class="text-center mt-12">
+        <button onclick="openModal()"
+          class="inline-block text-emerald-600 hover:text-emerald-700 font-bold px-12 py-4 rounded-full text-lg transition transform hover:scale-105">
+          Tingnan Lahat ng Trabaho →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-16 text-center">
+    <div class="container mx-auto px-6">
+      <h3 class="text-3xl font-bold">Simulan Natin?</h3>
+      <div class="mt-8 flex justify-center gap-6 flex-wrap">
+        <!-- These buttons now open modal -->
+        <button onclick="openModal()"
+          class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-10 py-4 rounded-full text-lg transition">
+          Mag-Upload ng Resume
+        </button>
+        <button onclick="openModal()"
+          class="bg-white hover:bg-gray-100 text-emerald-700 font-bold px-10 py-4 rounded-full text-lg transition">
+          Gumawa ng Profile
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL - Full image + Sign Up leads to /register -->
+<div id="exploreModal"
+  class="fixed inset-0 bg-black/70 backdrop-blur-md z-[9999] hidden flex items-center justify-center p-4">
+  <div
+    class="bg-white rounded-[30px] shadow-2xl max-w-md w-full overflow-hidden transform transition-all animate-in fade-in zoom-in duration-300 relative">
+
+    <!-- Full Image (no cropping) -->
+    <div class="px-8 pt-8 pb-4">
+      <div class="w-full flex justify-center">
+        <img
+          src="https://nujddmdrhlvaqzszjnkt.supabase.co/storage/v1/object/public/emojis/11e2dfbc-0dad-44b2-85c4-1306f9edb21b.png"
+          alt="Trabaho sa Mindoro" class="max-w-full max-h-64">
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="px-8 pb-10 text-center">
+      <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Sagot Kita!</h2>
+      <p class="text-gray-600 text-lg leading-relaxed mb-8">
+        Gumawa ng iyong personal na account at magpatuloy sa paghahanap ng trabaho.
+      </p>
+
+      <!-- SIGN UP BUTTON leads to /register -->
+      <a href="/register" onclick="closeModal()"
+        class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-12 py-5 rounded-full text-xl transition transform hover:scale-105 shadow-xl">
+        Sign Up
+      </a>
+    </div>
+
+    <!-- Close Button (X) -->
+    <button onclick="closeModal()"
+      class="absolute top-4 right-4 p-3 bg-white/90 hover:bg-white rounded-full shadow-lg transition z-10">
+      <svg class="w-7 h-7 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Load locations (unchanged)
+  async function loadLocations() {
+    try {
+      const res = await fetch('/api/locations');
+      const data = await res.json();
+      const select = document.getElementById('locationSelect');
+      select.innerHTML = `<option value="">Pumili ng bayan</option><option value="All">Lahat ng Oriental Mindoro</option>`;
+      data.forEach(loc => select.innerHTML += `<option>${loc}</option>`);
+    } catch {
+      document.getElementById('locationSelect').innerHTML = `<option>Calapan</option><option>Puerto Galera</option><option>Pinamalayan</option><option>Gloria</option><option>Naujan</option><option>All Oriental Mindoro</option>`;
+    }
+  }
+
+  // Open modal function
+  function openModal() {
+    document.getElementById('exploreModal').classList.remove('hidden');
+  }
+
+  // Close modal function
+  function closeModal() {
+    document.getElementById('exploreModal').classList.add('hidden');
+  }
+
+  // Close when clicking outside
+  window.addEventListener('click', (e) => {
+    const modal = document.getElementById('exploreModal');
+    if (e.target === modal) closeModal();
+  });
+
+  // Search button now opens modal only
+  function handleSearch(e) {
+    e.preventDefault();
+    openModal(); // Always show modal
+  }
+
+  document.addEventListener('DOMContentLoaded', loadLocations);
+</script>
+
+</body>
+
+</html>
+{{>footer}}

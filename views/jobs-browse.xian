@@ -1,0 +1,303 @@
+    {{> navbar }}
+{{>head}}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Jobs | JobHunt Mindoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="bg-gray-50">
+
+
+    <!-- Page Header -->
+    <div class="bg-gradient-to-r from-emerald-900 to-teal-800 py-16">
+        <div class="container mx-auto px-6 lg:px-12">
+            <h1 class="text-4xl md:text-5xl font-medium text-white mb-3">Mga Trabaho sa Oriental Mindoro</h1>
+            <p class="text-xl text-white/90">Hanapin ang iyong susunod na oportunidad</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Filters Sidebar -->
+            <aside class="lg:w-80 flex-shrink-0">
+                <div class="bg-white rounded-[30px] shadow-lg sticky top-20 overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-900 mb-6 flex items-center justify-between">
+                            <span><i class="fas fa-filter mr-2 text-emerald-600"></i>I-filter</span>
+                            <button class="text-sm text-emerald-600 hover:text-emerald-700 font-medium">Clear
+                                all</button>
+                        </h3>
+
+                        <!-- Search -->
+                        <div class="mb-5">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Keyword</label>
+                            <input type="text" placeholder="Job title, skills..."
+                                class="w-full px-4 py-3 bg-white border border-gray-300 rounded-full text-base focus:outline-none focus:border-emerald-600">
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-5">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Lokasyon</label>
+                            <select
+                                class="w-full px-4 py-3 bg-white border border-gray-300 rounded-full text-base focus:outline-none focus:border-emerald-600">
+                                <option>Lahat ng Oriental Mindoro</option>
+                                <option>Calapan City</option>
+                                <option>Puerto Galera</option>
+                                <option>Baco</option>
+                                <option>Naujan</option>
+                                <option>Pinamalayan</option>
+                                <option>Gloria</option>
+                            </select>
+                        </div>
+
+                        <!-- Job Type -->
+                        <div class="mb-5">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Uri ng Trabaho</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Full-time</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Part-time</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Contract</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Internship</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Experience Level -->
+                        <div class="mb-5">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Experience Level</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Entry
+                                        Level</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Intermediate</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Senior</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Salary Range -->
+                        <div class="mb-5">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Suweldo</label>
+                            <select
+                                class="w-full px-4 py-3 bg-white border border-gray-300 rounded-full text-base focus:outline-none focus:border-emerald-600">
+                                <option>Kahit ano</option>
+                                <option>₱15,000 - ₱20,000</option>
+                                <option>₱20,000 - ₱30,000</option>
+                                <option>₱30,000 - ₱40,000</option>
+                                <option>₱40,000+</option>
+                            </select>
+                        </div>
+
+                        <!-- Work Setup -->
+                        <div class="mb-5">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Work Setup</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">On-site</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Remote</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="checkbox" class="w-5 h-5 rounded-lg border-gray-300"
+                                        style="accent-color: #10B981;">
+                                    <span
+                                        class="ml-3 text-sm text-gray-700 group-hover:text-gray-900 font-medium">Hybrid</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Job Listings -->
+            <main class="flex-1">
+                <!-- Results Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-medium text-gray-800">487 Trabaho</h2>
+                        <p class="text-gray-600 mt-1">Showing 1-20 of 487 results</p>
+                    </div>
+                    <select
+                        class="px-4 py-3 bg-white border border-gray-300 rounded-full text-base focus:outline-none focus:border-emerald-600 w-full md:w-auto">
+                        <option>Pinakabago</option>
+                        <option>Mataas na Suweldo</option>
+                        <option>Mababang Suweldo</option>
+                        <option>Most Relevant</option>
+                    </select>
+                </div>
+
+                <!-- Job Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    {{#each jobs}}
+                    <div
+                        class="bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group cursor-pointer">
+                        <div class="relative">
+                            <img src="{{company.logoUrl}}" alt="{{company.name}}" class="w-full h-52 object-cover"
+                                onerror="this.src='https://images.pexels.com/photos/4057691/pexels-photo-4057691.jpeg'">
+                            <button
+                                class="absolute top-4 right-4 p-3 bg-white/95 rounded-full hover:bg-white shadow-md transition-all save-job-btn hover:scale-110"
+                                data-job-id="{{id}}">
+                                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-900 mb-1">{{title}}</h3>
+                            <p class="text-emerald-600 font-medium mb-1">{{company.name}}</p>
+                            <p class="text-sm text-gray-500 mb-3">{{location}} • {{jobType}}</p>
+
+                            <p class="text-sm text-gray-600 mb-3 line-clamp-2">{{description}}</p>
+
+                            {{#if skills}}
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                {{#each skills}}
+                                <span
+                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">{{this}}</span>
+                                {{/each}}
+                            </div>
+                            {{/if}}
+
+                            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                                <span class="text-base font-semibold text-gray-900">{{salary}}</span>
+                                <a href="/jobs/{{id}}"
+                                    class="text-emerald-600 hover:text-emerald-700 font-bold text-sm transition">
+                                    View Details →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {{else}}
+                    <div class="col-span-2 text-center py-20">
+                        <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Walang trabaho na nakita</h3>
+                        <p class="text-gray-600">Subukan ang ibang filter o keyword</p>
+                    </div>
+                    {{/each}}
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center items-center gap-3 mt-12">
+                    <button
+                        class="bg-white text-gray-700 font-bold px-6 py-3 rounded-full border border-gray-300 hover:bg-gray-50 transition">
+                        <i class="fas fa-chevron-left mr-2"></i>Previous
+                    </button>
+                    <button
+                        class="bg-emerald-600 text-white font-bold px-5 py-3 rounded-full shadow-lg hover:bg-emerald-700 transition">1</button>
+                    <button
+                        class="bg-white text-gray-700 font-bold px-5 py-3 rounded-full border border-gray-300 hover:bg-gray-50 transition">2</button>
+                    <button
+                        class="bg-white text-gray-700 font-bold px-5 py-3 rounded-full border border-gray-300 hover:bg-gray-50 transition">3</button>
+                    <span class="text-gray-600 px-2">...</span>
+                    <button
+                        class="bg-white text-gray-700 font-bold px-5 py-3 rounded-full border border-gray-300 hover:bg-gray-50 transition">25</button>
+                    <button
+                        class="bg-white text-gray-700 font-bold px-6 py-3 rounded-full border border-gray-300 hover:bg-gray-50 transition">
+                        Next<i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Save job functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const saveButtons = document.querySelectorAll('.save-job-btn');
+
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const jobId = this.getAttribute('data-job-id');
+
+                    // Toggle heart icon
+                    const svg = this.querySelector('svg');
+                    const path = svg.querySelector('path');
+
+                    if (svg.getAttribute('fill') === 'currentColor') {
+                        svg.setAttribute('fill', 'none');
+                        console.log('Job unsaved:', jobId);
+                    } else {
+                        svg.setAttribute('fill', 'currentColor');
+                        console.log('Job saved:', jobId);
+                    }
+
+                    // AJAX call to save/unsave job
+                    fetch(`/api/jobs/${jobId}/save`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    }).catch(err => console.error(err));
+                });
+            });
+        });
+    </script>
+
+    <footer class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-16 text-center mt-20">
+        <div class="container mx-auto px-6">
+            <h3 class="text-3xl font-bold mb-4">Handa ka na ba?</h3>
+            <p class="text-xl text-white/90 mb-8">Simulan ang iyong job search journey ngayon</p>
+            <div class="flex justify-center gap-6 flex-wrap">
+                <a href="/register"
+                    class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-10 py-4 rounded-full text-lg transition transform hover:scale-105">
+                    Mag-sign Up
+                </a>
+                <a href="/login"
+                    class="bg-white hover:bg-gray-100 text-emerald-700 font-bold px-10 py-4 rounded-full text-lg transition transform hover:scale-105">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

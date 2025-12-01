@@ -1,0 +1,203 @@
+</body>
+
+</html>
+
+<!-- Footer - Home.xian Style -->
+<footer class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white mt-16 py-12">
+  <div class="container mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <!-- Brand -->
+      <div class="col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
+            <i class="fas fa-briefcase text-white text-xl"></i>
+          </div>
+          <span class="text-xl font-bold text-white">JobHunt <span class="text-yellow-400">Mindoro</span></span>
+        </div>
+        <p class="text-sm text-white/80 leading-relaxed mb-4">
+          Hanap Buhay sa Oriental Mindoro - Connecting talented Mindoreños with local employers.
+        </p>
+        <div class="flex gap-3">
+          <a href="#"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all">
+            <i class="fab fa-facebook-f text-sm"></i>
+          </a>
+          <a href="#"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all">
+            <i class="fab fa-twitter text-sm"></i>
+          </a>
+          <a href="#"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all">
+            <i class="fab fa-linkedin-in text-sm"></i>
+          </a>
+          <a href="#"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all">
+            <i class="fab fa-instagram text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- For Jobseekers -->
+      <div>
+        <h3 class="font-semibold text-white mb-4">For Jobseekers</h3>
+        <ul class="space-y-2">
+          <li><a href="/jobs" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Browse Jobs</a></li>
+          <li><a href="/jobs/categories" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Job
+              Categories</a></li>
+          <li><a href="/register?role=jobseeker"
+              class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Create Profile</a></li>
+          <li><a href="/career-tips" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Career
+              Tips</a></li>
+          <li><a href="/resume-builder" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Resume
+              Builder</a></li>
+        </ul>
+      </div>
+
+      <!-- For Employers -->
+      <div>
+        <h3 class="font-semibold text-white mb-4">For Employers</h3>
+        <ul class="space-y-2">
+          <li><a href="/employer/post-job" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Post a
+              Job</a></li>
+          <li><a href="/register?role=employer"
+              class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Create Company Profile</a></li>
+          <li><a href="/pricing" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Pricing</a></li>
+          <li><a href="/for-employers" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Why Choose
+              Us</a></li>
+          <li><a href="/success-stories" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Success
+              Stories</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h3 class="font-semibold text-white mb-4">Company</h3>
+        <ul class="space-y-2">
+          <li><a href="/about" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">About Us</a></li>
+          <li><a href="/contact" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Contact</a></li>
+          <li><a href="/faq" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">FAQ</a></li>
+          <li><a href="/privacy" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Privacy
+              Policy</a></li>
+          <li><a href="/terms" class="text-sm text-white/70 hover:text-yellow-400 transition-colors">Terms of
+              Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/20 mt-8 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-white/70">
+          &copy; 2025 JobHunt Mindoro. All rights reserved.
+        </p>
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-white/70">Made with</span>
+          <i class="fas fa-heart text-yellow-400 text-sm"></i>
+          <span class="text-sm text-white/70">in Mindoro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Notification Toast Container -->
+<div id="toast-container" class="fixed top-20 right-4 z-50 space-y-3 max-w-md">
+  <!-- Toasts will be dynamically inserted here -->
+</div>
+
+<!-- Flash Messages -->
+{{#if success_msg}}
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    showToast('success', '{{ success_msg }}');
+  });
+</script>
+{{/if}}
+
+{{#if error_msg}}
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    showToast('error', '{{ error_msg }}');
+  });
+</script>
+{{/if}}
+
+<!-- Toast Notification Script -->
+<script>
+  function showToast(type, message, duration = 5000) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+
+    const icons = {
+      success: 'fa-check-circle',
+      error: 'fa-exclamation-circle',
+      info: 'fa-info-circle',
+      warning: 'fa-exclamation-triangle'
+    };
+
+    const colors = {
+      success: 'notification-success',
+      error: 'notification-error',
+      info: 'notification-info',
+      warning: 'notification-warning'
+    };
+
+    const iconColors = {
+      success: 'text-green-600',
+      error: 'text-red-600',
+      info: 'text-blue-600',
+      warning: 'text-orange-600'
+    };
+
+    toast.className = `notification ${colors[type] || colors.info}`;
+    toast.innerHTML = `
+      <i class="fas ${icons[type] || icons.info} ${iconColors[type] || iconColors.info} text-xl"></i>
+      <div class="flex-1">
+        <p class="text-sm font-semibold text-gray-900">${message}</p>
+      </div>
+      <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+        <i class="fas fa-times"></i>
+      </button>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(100%)';
+      setTimeout(() => toast.remove(), 300);
+    }, duration);
+  }
+
+  // Utility function for confirmation dialogs
+  function confirmAction(message, onConfirm) {
+    if (confirm(message)) {
+      onConfirm();
+    }
+  }
+
+  // Smooth scroll to top
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<!-- Scroll to Top Button -->
+<button id="scroll-to-top" onclick="scrollToTop()"
+  class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg hover:shadow-xl transition-all opacity-0 pointer-events-none"
+  style="z-index: 40;">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Show/hide scroll to top button
+  window.addEventListener('scroll', () => {
+    const button = document.getElementById('scroll-to-top');
+    if (window.scrollY > 300) {
+      button.style.opacity = '1';
+      button.style.pointerEvents = 'auto';
+    } else {
+      button.style.opacity = '0';
+      button.style.pointerEvents = 'none';
+    }
+  });
+</script>

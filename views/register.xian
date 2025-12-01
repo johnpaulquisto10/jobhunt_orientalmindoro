@@ -1,0 +1,143 @@
+{{> head}}
+
+<body class="bg-gray-50">
+  <!-- Simple Logo Nav -->
+  <div class="bg-white border-b border-gray-200">
+    <div class="container mx-auto px-6 py-4">
+      <a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center"
+          style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+          <i class="fas fa-briefcase text-white text-xl"></i>
+        </div>
+        <span class="text-xl font-bold text-gray-900">JobHunt <span style="color: #059669;">Mindoro</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full">
+      <!-- Header -->
+      <div class="text-center mb-8 animate-fade-in">
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">Join JobHunt Mindoro</h1>
+        <p class="text-gray-600">Start your career journey today</p>
+      </div>
+
+      <!-- Role Selection -->
+      <div class="flex gap-3 mb-6 animate-slide-up">
+        <button type="button" onclick="selectRole('jobseeker')" id="role-jobseeker"
+          class="flex-1 p-4 border-2 border-gray-200 rounded-3xl hover:border-emerald-600 transition-all cursor-pointer role-btn">
+          <i class="fas fa-user text-2xl mb-2" style="color: #059669;"></i>
+          <h3 class="font-semibold text-gray-900">Job Seeker</h3>
+          <p class="text-xs text-gray-600">Looking for jobs</p>
+        </button>
+        <button type="button" onclick="selectRole('employer')" id="role-employer"
+          class="flex-1 p-4 border-2 border-gray-200 rounded-3xl hover:border-emerald-600 transition-all cursor-pointer role-btn">
+          <i class="fas fa-building text-2xl mb-2" style="color: #059669;"></i>
+          <h3 class="font-semibold text-gray-900">Employer</h3>
+          <p class="text-xs text-gray-600">Hiring talent</p>
+        </button>
+      </div>
+
+      <!-- Card -->
+      <div class="card card-no-hover animate-slide-up" style="animation-delay: 0.1s;">
+        <div class="card-content">
+          <form method="POST" action="/register" class="space-y-5">
+            <!-- Role Hidden Input -->
+            <input type="hidden" name="role" id="role-input" value="jobseeker">
+
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="name" class="form-label">
+                <i class="fas fa-user mr-2" style="color: #059669;"></i>Full Name
+              </label>
+              <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" class="input" required autofocus />
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope mr-2" style="color: #059669;"></i>Email Address
+              </label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" class="input" required />
+            </div>
+
+            <!-- Phone (Optional for now) -->
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                <i class="fas fa-phone mr-2" style="color: #059669;"></i>Phone Number
+              </label>
+              <input type="tel" id="phone" name="phone" placeholder="09xx xxx xxxx" class="input" />
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password" class="form-label">
+                <i class="fas fa-lock mr-2" style="color: #059669;"></i>Password
+              </label>
+              <input type="password" id="password" name="password" placeholder="Minimum 8 characters" class="input"
+                required minlength="8" />
+              <p class="form-help">Must be at least 8 characters long</p>
+            </div>
+
+            <!-- Terms Agreement -->
+            <div class="form-group">
+              <label class="flex items-start cursor-pointer">
+                <input type="checkbox" name="terms" class="w-4 h-4 border-gray-300 rounded mt-1"
+                  style="accent-color: #059669;" required>
+                <span class="ml-2 text-sm text-gray-600">
+                  I agree to the <a href="/terms" class="hover:underline" style="color: #059669;">Terms of Service</a>
+                  and <a href="/privacy" class="hover:underline" style="color: #059669;">Privacy Policy</a>
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-full btn-lg">
+              <i class="fas fa-user-plus mr-2"></i>Create Account
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-gray-200"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+              <span class="px-4 bg-white text-gray-500">Already have an account?</span>
+            </div>
+          </div>
+
+          <!-- Login Link -->
+          <a href="/login" class="btn btn-secondary w-full">
+            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedRole = 'jobseeker';
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('role-input').value = role;
+
+      // Update UI
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('border-emerald-600', 'bg-emerald-50');
+        btn.classList.add('border-gray-200');
+      });
+
+      const selectedBtn = document.getElementById(`role-${role}`);
+      selectedBtn.classList.remove('border-gray-200');
+      selectedBtn.classList.add('border-emerald-600', 'bg-emerald-50');
+    }
+
+    // Initialize default selection
+    window.addEventListener('DOMContentLoaded', () => {
+      selectRole('jobseeker');
+    });
+  </script>
+
+  {{> footer }}

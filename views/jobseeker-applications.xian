@@ -1,0 +1,152 @@
+{{> head }}
+
+<body>
+    {{> navbar }}
+
+    <div class="container-custom py-8">
+        <div class="max-w-5xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-900 mb-2">My Applications</h1>
+                <p class="text-gray-600">Track all your job applications in one place</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button class="filter-pill filter-pill-active">All ({{counts.total}})</button>
+                <button class="filter-pill">Pending ({{counts.pending}})</button>
+                <button class="filter-pill">Reviewed ({{counts.reviewed}})</button>
+                <button class="filter-pill">Shortlisted ({{counts.shortlisted}})</button>
+                <button class="filter-pill">Interview ({{counts.interview}})</button>
+                <button class="filter-pill">Rejected ({{counts.rejected}})</button>
+                <button class="filter-pill">Accepted ({{counts.accepted}})</button>
+            </div>
+
+            <!-- Applications List -->
+            <div class="space-y-4">
+                {{#each applications}}
+                <div class="card">
+                    <div class="card-content">
+                        <div class="flex items-start gap-4">
+                            <img src="{{job.company.logoUrl}}" alt="{{job.company.name}}"
+                                class="w-16 h-16 rounded-xl object-cover border border-gray-200">
+
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between mb-2">
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-1">{{job.title}}</h3>
+                                        <p class="text-gray-600">{{job.company.name}}</p>
+                                    </div>
+
+                                    <!-- Status Badge -->
+                                    <span class="badge 
+                    {{#if (eq status 'pending')}}badge-gray{{/if}}
+                    {{#if (eq status 'reviewed')}}badge-info{{/if}}
+                    {{#if (eq status 'shortlisted')}}badge-success{{/if}}
+                    {{#if (eq status 'interview')}}badge-warning{{/if}}
+                    {{#if (eq status 'rejected')}}badge-gray{{/if}}
+                    {{#if (eq status 'accepted')}}badge-success{{/if}}
+                  ">
+                                        <i class="fas 
+                      {{#if (eq status 'pending')}}fa-clock{{/if}}
+                      {{#if (eq status 'reviewed')}}fa-eye{{/if}}
+                      {{#if (eq status 'shortlisted')}}fa-star{{/if}}
+                      {{#if (eq status 'interview')}}fa-calendar-check{{/if}}
+                      {{#if (eq status 'rejected')}}fa-times-circle{{/if}}
+                      {{#if (eq status 'accepted')}}fa-check-circle{{/if}}
+                      mr-1"></i>
+                                        {{status}}
+                                    </span>
+                                </div>
+
+                                <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-4">
+                                    <span><i class="fas fa-map-marker-alt mr-1"
+                                            style="color: #059669;"></i>{{job.location}}</span>
+                                    <span><i class="fas fa-briefcase mr-1"
+                                            style="color: #059669;"></i>{{job.jobType}}</span>
+                                    <span><i class="fas fa-calendar mr-1" style="color: #059669;"></i>Applied
+                                        {{appliedAt}}</span>
+                                </div>
+
+                                <!-- Application Timeline -->
+                                <div class="bg-gray-50 rounded-3xl p-4 mb-4">
+                                    <div class="flex items-center gap-2 text-sm">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full" style="background: #059669;"></div>
+                                            <span class="text-gray-700">Applied</span>
+                                        </div>
+                                        <div class="flex-1 h-px bg-gray-300"></div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full"
+                                                style="background: {{#if (gte statusLevel 2)}}#059669{{else}}#d1d5db{{/if}};">
+                                            </div>
+                                            <span class="text-gray-700">Reviewed</span>
+                                        </div>
+                                        <div class="flex-1 h-px bg-gray-300"></div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full"
+                                                style="background: {{#if (gte statusLevel 3)}}#059669{{else}}#d1d5db{{/if}};">
+                                            </div>
+                                            <span class="text-gray-700">Interview</span>
+                                        </div>
+                                        <div class="flex-1 h-px bg-gray-300"></div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full"
+                                                style="background: {{#if (gte statusLevel 4)}}#059669{{else}}#d1d5db{{/if}};">
+                                            </div>
+                                            <span class="text-gray-700">Offer</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="flex gap-2">
+                                    <a href="/jobs/{{job.id}}" class="btn btn-secondary btn-sm">
+                                        <i class="fas fa-eye mr-2"></i>View Job
+                                    </a>
+                                    <a href="/messages?employer={{job.company.id}}" class="btn btn-ghost btn-sm">
+                                        <i class="fas fa-envelope mr-2"></i>Message
+                                    </a>
+                                    {{#if notes}}
+                                    <button class="btn btn-ghost btn-sm show-notes-btn" data-notes="{{notes}}">
+                                        <i class="fas fa-sticky-note mr-2"></i>Employer Notes
+                                    </button>
+                                    {{/if}}
+                                    <button
+                                        class="btn btn-ghost btn-sm text-red-600 hover:bg-red-50 ml-auto withdraw-app-btn"
+                                        data-app-id="{{id}}">
+                                        <i class="fas fa-times mr-2"></i>Withdraw
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{else}}
+                <div class="empty-state">
+                    <i class="fas fa-file-alt empty-state-icon"></i>
+                    <h3 class="empty-state-title">No Applications Yet</h3>
+                    <p class="empty-state-text">Start applying to jobs to track your progress here</p>
+                    <a href="/jobs" class="btn btn-primary mt-4">
+                        <i class="fas fa-search mr-2"></i>Browse Jobs
+                    </a>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function withdrawApplication(id) {
+            if (confirm('Are you sure you want to withdraw this application?')) {
+                // AJAX call to withdraw
+                showToast('success', 'Application withdrawn');
+            }
+        }
+
+        function showNotes(notes) {
+            alert('Employer Notes:\\n\\n' + notes);
+        }
+    </script>
+
+    {{> footer }}

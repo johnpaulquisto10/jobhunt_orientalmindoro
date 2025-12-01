@@ -1,0 +1,210 @@
+{{> head }}
+
+<body>
+    {{> navbar }}
+
+    <div class="container-custom py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Back Button -->
+            <a href="/jobs" class="inline-flex items-center text-gray-600 mb-6 transition-colors"
+                style="color: #059669;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Jobs
+            </a>
+
+            <!-- Job Header -->
+            <div class="card card-no-hover mb-6">
+                <div class="card-content">
+                    <div class="flex items-start gap-6 mb-6">
+                        <img src="{{job.company.logoUrl}}" alt="{{job.company.name}}"
+                            class="w-24 h-24 rounded-2xl object-cover border border-gray-200">
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <h1 class="text-3xl font-bold text-gray-900 mb-2">{{job.title}}</h1>
+                                    <a href="/company/{{job.company.id}}"
+                                        class="text-xl text-gray-700 hover:text-primary transition-colors">
+                                        {{job.company.name}}
+                                        {{#if job.company.isVerified}}
+                                        <i class="fas fa-check-circle text-blue-500 text-sm ml-1"></i>
+                                        {{/if}}
+                                    </a>
+                                </div>
+                                <button class="btn btn-ghost save-job-btn" data-job-id="{{job.id}}">
+                                    <i class="far fa-heart text-2xl"></i>
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-4 text-gray-600 mb-4">
+                                <span class="flex items-center gap-2">
+                                    <i class="fas fa-map-marker-alt text-primary"></i>
+                                    {{job.location}}
+                                </span>
+                                <span class="flex items-center gap-2">
+                                    <i class="fas fa-briefcase text-primary"></i>
+                                    {{job.jobType}}
+                                </span>
+                                <span class="flex items-center gap-2">
+                                    <i class="fas fa-laptop-house text-primary"></i>
+                                    {{job.workLocation}}
+                                </span>
+                                <span class="flex items-center gap-2">
+                                    <i class="fas fa-clock text-primary"></i>
+                                    Posted {{job.timeAgo}}
+                                </span>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <a href="/jobs/{{job.id}}/apply" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane mr-2"></i>Apply Now
+                                </a>
+                                <button class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-share-alt mr-2"></i>Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Salary Badge -->
+                    <div class="inline-flex items-center px-6 py-3 bg-emerald-50 rounded-3xl border border-emerald-200">
+                        <i class="fas fa-coins text-emerald-600 text-xl mr-3"></i>
+                        <div>
+                            <p class="text-sm text-emerald-800 font-medium">Salary Range</p>
+                            <p class="text-2xl font-bold text-emerald-900">{{job.salary}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Details Tabs -->
+            <div class="card card-no-hover">
+                <div class="border-b border-gray-200">
+                    <div class="tabs px-6">
+                        <button class="tab tab-active">Overview</button>
+                        <button class="tab">Company</button>
+                        <button class="tab">Similar Jobs</button>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <!-- Overview Tab -->
+                    <div class="space-y-8">
+                        <!-- Description -->
+                        <section>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Job Description</h2>
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-gray-700 leading-relaxed whitespace-pre-line">{{job.description}}</p>
+                            </div>
+                        </section>
+
+                        <!-- Responsibilities -->
+                        <section>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Responsibilities</h2>
+                            <ul class="space-y-2">
+                                {{#each job.responsibilities}}
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle mt-1" style="color: #059669;"></i>
+                                    <span class="text-gray-700">{{this}}</span>
+                                </li>
+                                {{/each}}
+                            </ul>
+                        </section>
+
+                        <!-- Requirements -->
+                        <section>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Requirements</h2>
+                            <ul class="space-y-2">
+                                {{#each job.requirements}}
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-star mt-1" style="color: #059669;"></i>
+                                    <span class="text-gray-700">{{this}}</span>
+                                </li>
+                                {{/each}}
+                            </ul>
+                        </section>
+
+                        <!-- Skills -->
+                        <section>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Required Skills</h2>
+                            <div class="flex flex-wrap gap-3">
+                                {{#each job.skills}}
+                                <span class="badge badge-primary px-4 py-2 text-sm">{{this}}</span>
+                                {{/each}}
+                            </div>
+                        </section>
+
+                        <!-- Benefits -->
+                        {{#if job.benefits}}
+                        <section>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Benefits</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {{#each job.benefits}}
+                                <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-xl">
+                                    <i class="fas fa-gift text-blue-600 text-xl"></i>
+                                    <span class="text-gray-800">{{this}}</span>
+                                </div>
+                                {{/each}}
+                            </div>
+                        </section>
+                        {{/if}}
+
+                        <!-- Application Deadline -->
+                        {{#if job.deadline}}
+                        <section class="bg-orange-50 border border-orange-200 rounded-xl p-6">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-calendar-alt text-orange-600 text-2xl"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-900">Application Deadline</p>
+                                    <p class="text-gray-700">{{job.deadline}}</p>
+                                </div>
+                            </div>
+                        </section>
+                        {{/if}}
+
+                        <!-- About Company -->
+                        <section class="border-t border-gray-200 pt-8">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">About {{job.company.name}}</h2>
+                            <div class="flex gap-6">
+                                <img src="{{job.company.logoUrl}}" alt="{{job.company.name}}"
+                                    class="w-20 h-20 rounded-xl object-cover border border-gray-200">
+                                <div class="flex-1">
+                                    <p class="text-gray-700 leading-relaxed mb-4">{{job.company.description}}</p>
+                                    <div class="flex flex-wrap gap-4 text-sm text-gray-600">
+                                        <span><i
+                                                class="fas fa-industry text-primary mr-2"></i>{{job.company.industry}}</span>
+                                        <span><i class="fas fa-users text-primary mr-2"></i>{{job.company.size}}
+                                            employees</span>
+                                        <span><i
+                                                class="fas fa-map-marker-alt text-primary mr-2"></i>{{job.company.location}}</span>
+                                    </div>
+                                    <a href="/company/{{job.company.id}}"
+                                        class="inline-flex items-center text-primary hover:text-primary-dark mt-3">
+                                        View Company Profile <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apply CTA -->
+            <div class="card card-no-hover text-white mt-6"
+                style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                <div class="card-content text-center">
+                    <h3 class="text-2xl font-bold mb-2">Ready to Apply?</h3>
+                    <p class="text-white/90 mb-6">Take the next step in your career journey</p>
+                    <a href="/jobs/{{job.id}}/apply" class="btn btn-lg bg-white hover:bg-gray-50"
+                        style="color: #059669;">
+                        <i class="fas fa-paper-plane mr-2"></i>Apply for this Position
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSave(jobId) {
+            showToast('success', 'Job saved successfully!');
+        }
+    </script>
+
+    {{> footer }}
