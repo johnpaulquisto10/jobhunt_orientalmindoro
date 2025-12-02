@@ -17,12 +17,14 @@
       <div class="max-w-3xl">
         <!-- Bottom-left Hero Text -->
         <h1 class="text-5xl md:text-6xl lg:text-7xl text-white drop-shadow-2xl leading-[1.05]">
-          <span class="font-serif italic font-light">Hanap Buhay</span><br>
-          <span class="text-yellow-400 font-bold">sa Oriental Mindoro</span>
+          <span class="font-serif italic font-light">Trabaho para sa</span><br>
+          <span class="text-yellow-400 font-bold">Lahat ng Mindoreño</span>
         </h1>
 
         <p class="text-xl md:text-1xl text-white/90 mt-4 max-w-xl">
-          Libu-libong lokal na trabaho para sa mga Mindoreño.
+          Walang degree? Walang problema! May trabaho para sa iyo - high school graduate, vocational, at skill-based
+          jobs sa Oriental
+          Mindoro.
         </p>
 
         <!-- Smaller Search Bar -->
@@ -76,13 +78,13 @@
   <section class="py-20 md:py-32">
     <div class="container mx-auto px-4 md:px-6 text-center">
       <h2 class="text-3xl md:text-5xl font-medium text-gray-800 mb-12 md:mb-20">
-        Mga Oportunidad sa Mindoro
+        Mga Trabaho para sa Lahat - Walang Degree Required
       </h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 px-2 md:px-4">
       <!-- Agrikultura, Turismo, Retail - unchanged -->
-      <a href="#"
+      <a href="/jobs?category=agriculture"
         class="group relative block rounded-[45px] overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-700 h-96 md:h-[95vh]">
         <img src="https://images.pexels.com/photos/34768292/pexels-photo-34768292.jpeg"
           alt="Magsasaka sa Oriental Mindoro"
@@ -94,7 +96,7 @@
         </div>
       </a>
 
-      <a href="#"
+      <a href="/jobs?category=tourism"
         class="group relative block rounded-[45px] overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-700 h-96 md:h-[95vh]">
         <img src="https://images.pexels.com/photos/9986235/pexels-photo-9986235.jpeg"
           alt="Resort staff sa Puerto Galera"
@@ -106,7 +108,7 @@
         </div>
       </a>
 
-      <a href="#"
+      <a href="/jobs?category=retail"
         class="group relative block rounded-[45px] overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-700 h-96 md:h-[95vh]">
         <img src="https://images.pexels.com/photos/34981669/pexels-photo-34981669.jpeg"
           alt="Tindera sa palengke ng Calapan"
@@ -124,7 +126,7 @@
   <section class="py-20 px-6 bg-gray-50">
     <div class="container mx-auto max-w-7xl">
       <h2 class="text-4xl md:text-5xl font-medium text-center text-gray-800 mb-16">
-        Pinakabagong Trabaho sa Oriental Mindoro
+        Mga Bakanteng Trabaho sa Oriental Mindoro
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 max-w-7xl mx-auto px-4">
@@ -271,12 +273,15 @@
 
   <footer class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-16 text-center">
     <div class="container mx-auto px-6">
-      <h3 class="text-3xl font-bold">Simulan Natin?</h3>
+      <h3 class="text-3xl font-bold">Handa Ka Na Ba Magtrabaho?</h3>
+      <p class="text-xl text-white/90 mt-3 mb-8">Libu-libong Mindoreño ang nakahanap na ng trabaho dito - kahit walang
+        degree!
+      </p>
       <div class="mt-8 flex justify-center gap-6 flex-wrap">
         <!-- These buttons now open modal -->
         <button onclick="openModal()"
           class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-10 py-4 rounded-full text-lg transition">
-          Mag-Upload ng Resume
+          Maghanap ng Trabaho
         </button>
         <button onclick="openModal()"
           class="bg-white hover:bg-gray-100 text-emerald-700 font-bold px-10 py-4 rounded-full text-lg transition">
@@ -304,9 +309,9 @@
 
     <!-- Content -->
     <div class="px-8 pb-10 text-center">
-      <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Sagot Kita!</h2>
+      <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Simulan Mo Na!</h2>
       <p class="text-gray-600 text-lg leading-relaxed mb-8">
-        Gumawa ng iyong personal na account at magpatuloy sa paghahanap ng trabaho.
+        Gumawa ng account at makahanap ng trabaho. Walang degree required - basta may skills at tiyaga ka!
       </p>
 
       <!-- SIGN UP BUTTON leads to /register -->

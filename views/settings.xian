@@ -1,0 +1,111 @@
+{{> head }}
+{{> navbar }}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | JobHunt Mindoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Mga Settings</h1>
+            <p class="text-gray-600 mb-8">I-manage ang iyong account settings</p>
+
+            <!-- Account Settings -->
+            <div class="bg-white rounded-[30px] shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-user-cog text-emerald-600 mr-2"></i>Account Settings
+                </h2>
+
+                <form class="space-y-6">
+                    <!-- Email Notifications -->
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-4">Email Notifications</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="w-5 h-5 rounded" style="accent-color: #10B981;">
+                                <span class="ml-3 text-gray-700">Tumanggap ng email pag may bagong job post</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="w-5 h-5 rounded" style="accent-color: #10B981;">
+                                <span class="ml-3 text-gray-700">Tumanggap ng email pag may bagong applicant</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #10B981;">
+                                <span class="ml-3 text-gray-700">Tumanggap ng weekly job recommendations</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="pt-6 border-t border-gray-200">
+                        <h3 class="font-semibold text-gray-900 mb-4">Privacy</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="w-5 h-5 rounded" style="accent-color: #10B981;">
+                                <span class="ml-3 text-gray-700">Gawing public ang profile</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded" style="accent-color: #10B981;">
+                                <span class="ml-3 text-gray-700">Ipakita ang contact information sa employers</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Change Password -->
+                    <div class="pt-6 border-t border-gray-200">
+                        <h3 class="font-semibold text-gray-900 mb-4">Change Password</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Kasalukuyang Password</label>
+                                <input type="password"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-[20px] focus:border-emerald-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Bagong Password</label>
+                                <input type="password"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-[20px] focus:border-emerald-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Confirm New Password</label>
+                                <input type="password"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-[20px] focus:border-emerald-600 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="pt-6 border-t border-gray-200">
+                        <button type="submit" class="btn btn-primary btn-lg w-full">
+                            <i class="fas fa-save mr-2"></i>I-save ang Settings
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="bg-red-50 rounded-[30px] border-2 border-red-200 p-8">
+                <h2 class="text-2xl font-bold text-red-900 mb-4">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Danger Zone
+                </h2>
+                <p class="text-red-700 mb-6">Pag nag-delete ka ng account, hindi na ito maibabalik pa.</p>
+                <button class="btn bg-red-600 hover:bg-red-700 text-white">
+                    <i class="fas fa-trash mr-2"></i>Delete Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {{> footer }}
+</body>
+
+</html>

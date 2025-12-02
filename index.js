@@ -83,6 +83,18 @@ hbs.registerHelper('gte', function (a, b) {
   return a >= b;
 });
 
+hbs.registerHelper('substr', function (str, start, length) {
+  if (!str) return '';
+  return str.substring(start, length || str.length);
+});
+
+hbs.registerHelper('formatDate', function (date) {
+  if (!date) return '';
+  const d = new Date(date);
+  const options = { year: 'numeric', month: 'short', day: 'numeric' };
+  return d.toLocaleDateString('en-US', options);
+});
+
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "xian");
 const partialsDir = path.join(__dirname, "views/partials");

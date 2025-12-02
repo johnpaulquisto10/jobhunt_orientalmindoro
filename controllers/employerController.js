@@ -58,7 +58,7 @@ export const employerDashboard = async (req, res) => {
                 {
                     model: Jobseeker,
                     as: 'jobseeker',
-                    include: [{ model: User, as: 'user' }]
+                    include: [{ model: User, as: 'User' }]
                 }
             ],
             order: [['createdAt', 'DESC']],
@@ -67,6 +67,7 @@ export const employerDashboard = async (req, res) => {
 
         res.render("employer-dashboard", {
             title: "Employer Dashboard",
+            activePage: 'dashboard',
             company,
             stats,
             recentJobs,
@@ -90,12 +91,25 @@ export const viewJobs = async (req, res) => {
 
         const jobs = await Job.findAll({
             where: { companyId: company.id },
+            include: [{
+                model: Application,
+                as: 'applications'
+            }],
             order: [['createdAt', 'DESC']]
+        });
+
+        // Add application count to each job
+        const jobsWithCounts = jobs.map(job => {
+            const jobData = job.toJSON();
+            jobData.applicationCount = job.applications ? job.applications.length : 0;
+            return jobData;
         });
 
         res.render("employer-jobs", {
             title: "My Job Posts",
-            jobs
+            activePage: 'jobs',
+            company,
+            jobs: jobsWithCounts
         });
     } catch (error) {
         console.error(error);
@@ -116,6 +130,7 @@ export const postJobPage = async (req, res) => {
 
         res.render("employer-post-job", {
             title: "Post a Job",
+            activePage: 'post-job',
             company
         });
     } catch (error) {
@@ -324,14 +339,14 @@ export const viewApplicants = async (req, res) => {
                 {
                     model: Jobseeker,
                     as: 'jobseeker',
-                    include: [{ model: User, as: 'user' }]
+                    include: [{ model: User, as: 'User' }]
                 }
             ],
             order: [['createdAt', 'DESC']]
         });
 
         // Count by status
-        const counts = {
+        const stats = {
             total: applications.length,
             pending: applications.filter(a => a.status === 'pending').length,
             reviewed: applications.filter(a => a.status === 'reviewed').length,
@@ -343,8 +358,10 @@ export const viewApplicants = async (req, res) => {
 
         res.render("employer-applicants", {
             title: "Applicants",
+            activePage: 'applicants',
+            company,
             applications,
-            counts
+            stats
         });
     } catch (error) {
         console.error(error);
@@ -392,8 +409,17 @@ export const profilePage = async (req, res) => {
     try {
         let company = await Company.findOne({ where: { userId: req.user.id } });
 
+        // Create company if it doesn't exist
+        if (!company) {
+            company = await Company.create({
+                userId: req.user.id,
+                companyName: req.user.name
+            });
+        }
+
         res.render("employer-profile", {
             title: "Company Profile",
+            activePage: 'profile',
             company
         });
     } catch (error) {

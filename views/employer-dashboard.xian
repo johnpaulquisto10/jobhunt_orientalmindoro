@@ -1,4 +1,4 @@
-    {{> navbar }}
+{{> head }}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,280 +14,292 @@
 </head>
 
 <body class="bg-gray-50">
+    {{> employer-sidebar }}
 
-
-    <div class="container mx-auto px-6 lg:px-12 py-12">
-        <div class="max-w-7xl mx-auto">
-            <!-- Welcome Header -->
-            <div class="bg-gradient-to-r from-emerald-900 to-teal-800 rounded-[30px] p-8 mb-8 shadow-2xl">
-                <div class="flex items-center gap-6">
-                    <img src="{{company.logoUrl}}" alt="{{company.companyName}}"
-                        class="w-20 h-20 rounded-full border-4 border-white shadow-lg object-cover bg-white"
-                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23fff%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%2310B981%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22white%22 font-family=%22Arial%22%3E{{substr company.companyName 0 1}}%3C/text%3E%3C/svg%3E'">
-                    <div class="flex-1">
-                        <h1 class="text-3xl md:text-4xl font-medium text-white mb-2 flex items-center gap-3">
-                            Kumusta, {{company.companyName}}!
-                            <i class="fas fa-building text-yellow-400"></i>
-                        </h1>
-                        <p class="text-white/90 text-lg">I-manage ang iyong mga job posts at applicants</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stats Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                <div
-                    class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center">
-                            <i class="fas fa-briefcase text-2xl text-emerald-600"></i>
-                        </div>
-                        <a href="/employer/jobs" class="text-emerald-600 hover:text-emerald-700">
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.totalJobs}}</div>
-                    <div class="text-gray-600 font-medium">Total Job Posts</div>
-                </div>
-
-                <div
-                    class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
-                            <i class="fas fa-check-circle text-2xl text-green-600"></i>
-                        </div>
-                        <span class="text-gray-400">
-                            <i class="fas fa-chart-line"></i>
-                        </span>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.activeJobs}}</div>
-                    <div class="text-gray-600 font-medium">Active Jobs</div>
-                </div>
-
-                <div
-                    class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center">
-                            <i class="fas fa-users text-2xl text-blue-600"></i>
-                        </div>
-                        <a href="/employer/applicants" class="text-emerald-600 hover:text-emerald-700">
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.totalApplications}}</div>
-                    <div class="text-gray-600 font-medium">Total Applicants</div>
-                </div>
-
-                <div
-                    class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center">
-                            <i class="fas fa-clock text-2xl text-yellow-600"></i>
-                        </div>
-                        <a href="/employer/applicants" class="text-emerald-600 hover:text-emerald-700">
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.pendingApplications}}</div>
-                    <div class="text-gray-600 font-medium">Pending Review</div>
-                </div>
-            </div>
-
-            <!-- Main Content Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Left Column -->
-                <div class="lg:col-span-2 space-y-8">
-                    <!-- Recent Job Posts -->
-                    <div class="bg-white rounded-[30px] p-6 shadow-lg">
-                        <div class="flex items-center justify-between mb-6">
-                            <h2 class="text-2xl md:text-3xl font-medium text-gray-800">Mga Job Posts</h2>
-                            <a href="/employer/jobs"
-                                class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition flex items-center gap-2">
-                                Tingnan Lahat <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-
-                        <div class="space-y-3">
-                            {{#each recentJobs}}
-                            <div
-                                class="p-4 bg-gray-50 rounded-[20px] hover:bg-emerald-50 transition-all duration-300 hover:shadow-md">
-                                <div class="flex items-start justify-between mb-3">
-                                    <div class="flex-1">
-                                        <h3 class="font-bold text-gray-900 mb-1">{{title}}</h3>
-                                        <p class="text-sm text-gray-600 font-medium">{{location}} • {{jobType}}</p>
-                                    </div>
-                                    <span
-                                        class="px-4 py-2 rounded-full text-xs font-bold {{#if (eq status 'active')}}bg-green-100 text-green-700{{else}}{{#if (eq status 'closed')}}bg-gray-100 text-gray-700{{else}}bg-yellow-100 text-yellow-700{{/if}}{{/if}}">
-                                        {{status}}
-                                    </span>
-                                </div>
-                                <div class="flex items-center justify-between pt-3 border-t border-gray-200">
-                                    <span class="text-sm text-gray-600"><i class="fas fa-eye mr-2"></i>{{viewCount}}
-                                        views</span>
-                                    <div class="flex gap-2">
-                                        <a href="/employer/jobs/{{id}}/edit"
-                                            class="text-emerald-600 hover:text-emerald-700 font-medium text-sm">
-                                            <i class="fas fa-edit mr-1"></i>Edit
-                                        </a>
-                                        <a href="/jobs/{{id}}"
-                                            class="text-blue-600 hover:text-blue-700 font-medium text-sm"
-                                            target="_blank">
-                                            <i class="fas fa-external-link-alt mr-1"></i>View
-                                        </a>
-                                    </div>
-                                </div>
+    <div class="flex min-h-screen">
+        <!-- Main Content Area -->
+        <main class="flex-1 ml-64">
+            <div class="container mx-auto px-6 lg:px-12 py-12">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Welcome Header -->
+                    <div class="bg-gradient-to-r from-emerald-900 to-teal-800 rounded-[30px] p-8 mb-8 shadow-2xl">
+                        <div class="flex items-center gap-6">
+                            <img src="{{company.logoUrl}}" alt="{{company.companyName}}"
+                                class="w-20 h-20 rounded-full border-4 border-white shadow-lg object-cover bg-white"
+                                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23fff%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%2310B981%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22white%22 font-family=%22Arial%22%3E{{substr company.companyName 0 1}}%3C/text%3E%3C/svg%3E'">
+                            <div class="flex-1">
+                                <h1 class="text-3xl md:text-4xl font-medium text-white mb-2 flex items-center gap-3">
+                                    Welcome, {{company.companyName}}!
+                                    <i class="fas fa-building text-yellow-400"></i>
+                                </h1>
+                                <p class="text-white/90 text-lg">Discover talented fresh graduates and entry-level
+                                    professionals</p>
                             </div>
-                            {{else}}
-                            <div class="text-center py-12">
-                                <i class="fas fa-briefcase text-6xl text-gray-300 mb-4"></i>
-                                <p class="text-gray-600 mb-4">Wala pang job posts.</p>
-                                <a href="/employer/post-job"
-                                    class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3 rounded-full transition transform hover:scale-105">
-                                    <i class="fas fa-plus mr-2"></i>Post Your First Job
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div
+                            class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-briefcase text-2xl text-emerald-600"></i>
+                                </div>
+                                <a href="/employer/jobs" class="text-emerald-600 hover:text-emerald-700">
+                                    <i class="fas fa-arrow-right"></i>
                                 </a>
                             </div>
-                            {{/each}}
-                        </div>
-                    </div>
-
-                    <!-- Recent Applications -->
-                    <div class="bg-white rounded-[30px] p-6 shadow-lg">
-                        <div class="flex items-center justify-between mb-6">
-                            <h2 class="text-2xl md:text-3xl font-medium text-gray-800">Mga Aplikante</h2>
-                            <a href="/employer/applicants"
-                                class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition flex items-center gap-2">
-                                Tingnan Lahat <i class="fas fa-arrow-right"></i>
-                            </a>
+                            <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.totalJobs}}</div>
+                            <div class="text-gray-600 font-medium">Total Job Posts</div>
                         </div>
 
-                        <div class="space-y-3">
-                            {{#each recentApplications}}
-                            <div class="p-4 bg-gray-50 rounded-[20px] hover:bg-blue-50 transition-all duration-300">
-                                <div class="flex items-center gap-4">
-                                    <img src="{{jobseeker.user.profileImage}}" alt="{{jobseeker.firstName}}"
-                                        class="w-12 h-12 rounded-full object-cover border-2 border-gray-200"
-                                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ddd%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22/%3E%3Cpath d=%22M50 50c8.284 0 15-6.716 15-15s-6.716-15-15-15-15 6.716-15 15 6.716 15 15 15zM50 55c-11.046 0-33 5.536-33 16.5V80h66v-8.5C83 60.536 61.046 55 50 55z%22 fill=%22%23999%22/%3E%3C/svg%3E'">
-                                    <div class="flex-1">
-                                        <h3 class="font-bold text-gray-900">{{jobseeker.firstName}}
-                                            {{jobseeker.lastName}}</h3>
-                                        <p class="text-sm text-gray-600">Applied for: <span
-                                                class="font-medium">{{job.title}}</span></p>
-                                    </div>
-                                    <span
-                                        class="px-3 py-1 rounded-full text-xs font-bold {{#if (eq status 'pending')}}bg-yellow-100 text-yellow-700{{else}}{{#if (eq status 'accepted')}}bg-green-100 text-green-700{{else}}{{#if (eq status 'rejected')}}bg-red-100 text-red-700{{else}}bg-blue-100 text-blue-700{{/if}}{{/if}}{{/if}}">
-                                        {{status}}
-                                    </span>
+                        <div
+                            class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-2xl text-green-600"></i>
                                 </div>
-                            </div>
-                            {{else}}
-                            <div class="text-center py-8">
-                                <i class="fas fa-user-clock text-5xl text-gray-300 mb-3"></i>
-                                <p class="text-gray-600">Wala pang applicants.</p>
-                            </div>
-                            {{/each}}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Sidebar -->
-                <div class="space-y-6">
-                    <!-- Quick Actions -->
-                    <div class="bg-white rounded-[30px] p-6 shadow-lg">
-                        <h3 class="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
-                            <i class="fas fa-bolt text-yellow-500"></i>
-                            Quick Actions
-                        </h3>
-                        <div class="space-y-3">
-                            <a href="/employer/post-job"
-                                class="flex items-center justify-center gap-3 p-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-full hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-plus text-lg"></i>
-                                <span class="font-bold">Post New Job</span>
-                            </a>
-                            <a href="/employer/jobs"
-                                class="flex items-center gap-3 p-3 bg-gray-50 rounded-full hover:bg-emerald-50 transition-all duration-300 group">
-                                <div
-                                    class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center group-hover:bg-emerald-600 transition">
-                                    <i class="fas fa-briefcase text-emerald-600 group-hover:text-white transition"></i>
-                                </div>
-                                <span
-                                    class="text-sm font-medium text-gray-900 group-hover:text-emerald-600 transition">Manage
-                                    Jobs</span>
-                            </a>
-                            <a href="/employer/applicants"
-                                class="flex items-center gap-3 p-3 bg-gray-50 rounded-full hover:bg-blue-50 transition-all duration-300 group">
-                                <div
-                                    class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition">
-                                    <i class="fas fa-users text-blue-600 group-hover:text-white transition"></i>
-                                </div>
-                                <span
-                                    class="text-sm font-medium text-gray-900 group-hover:text-blue-600 transition">View
-                                    Applicants</span>
-                            </a>
-                            <a href="/employer/profile"
-                                class="flex items-center gap-3 p-3 bg-gray-50 rounded-full hover:bg-purple-50 transition-all duration-300 group">
-                                <div
-                                    class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center group-hover:bg-purple-600 transition">
-                                    <i class="fas fa-building text-purple-600 group-hover:text-white transition"></i>
-                                </div>
-                                <span
-                                    class="text-sm font-medium text-gray-900 group-hover:text-purple-600 transition">Company
-                                    Profile</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Tips for Employers -->
-                    <div
-                        class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-[30px] p-6 shadow-lg border-2 border-yellow-200">
-                        <h3 class="font-bold text-xl text-gray-900 mb-3 flex items-center gap-2">
-                            <i class="fas fa-lightbulb text-yellow-500 text-2xl"></i>
-                            Hiring Tips
-                        </h3>
-                        <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                            Magsulat ng malinaw na job description at specific requirements para makakuha ng qualified
-                            applicants.
-                        </p>
-                        <a href="/employer/post-job"
-                            class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition inline-flex items-center gap-2">
-                            Post a Job Now <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <!-- Company Stats -->
-                    <div class="bg-white rounded-[30px] p-6 shadow-lg">
-                        <h3 class="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
-                            <i class="fas fa-chart-bar text-emerald-600"></i>
-                            Company Info
-                        </h3>
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">Industry</span>
-                                <span class="text-sm font-bold text-gray-900">{{company.industry}}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">Company Size</span>
-                                <span class="text-sm font-bold text-gray-900">{{company.companySize}}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">Location</span>
-                                <span class="text-sm font-bold text-gray-900">{{company.city}}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">Verified</span>
-                                <span
-                                    class="text-sm font-bold {{#if company.isVerified}}text-green-600{{else}}text-gray-400{{/if}}">
-                                    {{#if company.isVerified}}<i class="fas fa-check-circle mr-1"></i>Yes{{else}}<i
-                                        class="fas fa-times-circle mr-1"></i>No{{/if}}
+                                <span class="text-gray-400">
+                                    <i class="fas fa-chart-line"></i>
                                 </span>
                             </div>
+                            <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.activeJobs}}</div>
+                            <div class="text-gray-600 font-medium">Active Jobs</div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-2xl text-blue-600"></i>
+                                </div>
+                                <a href="/employer/applicants" class="text-emerald-600 hover:text-emerald-700">
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.totalApplications}}</div>
+                            <div class="text-gray-600 font-medium">Total Applicants</div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clock text-2xl text-yellow-600"></i>
+                                </div>
+                                <a href="/employer/applicants" class="text-emerald-600 hover:text-emerald-700">
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div class="text-3xl font-bold text-gray-900 mb-1">{{stats.pendingApplications}}</div>
+                            <div class="text-gray-600 font-medium">Pending Review</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Left Column -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- Recent Job Posts -->
+                            <div class="bg-white rounded-[30px] p-6 shadow-lg">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h2 class="text-2xl md:text-3xl font-medium text-gray-800">Mga Job Posts</h2>
+                                    <a href="/employer/jobs"
+                                        class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition flex items-center gap-2">
+                                        Tingnan Lahat <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+
+                                <div class="space-y-3">
+                                    {{#each recentJobs}}
+                                    <div
+                                        class="p-4 bg-gray-50 rounded-[20px] hover:bg-emerald-50 transition-all duration-300 hover:shadow-md">
+                                        <div class="flex items-start justify-between mb-3">
+                                            <div class="flex-1">
+                                                <h3 class="font-bold text-gray-900 mb-1">{{title}}</h3>
+                                                <p class="text-sm text-gray-600 font-medium">{{location}} • {{jobType}}
+                                                </p>
+                                            </div>
+                                            <span
+                                                class="px-4 py-2 rounded-full text-xs font-bold {{#if (eq status 'active')}}bg-green-100 text-green-700{{else}}{{#if (eq status 'closed')}}bg-gray-100 text-gray-700{{else}}bg-yellow-100 text-yellow-700{{/if}}{{/if}}">
+                                                {{status}}
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                                            <span class="text-sm text-gray-600"><i
+                                                    class="fas fa-eye mr-2"></i>{{viewCount}}
+                                                views</span>
+                                            <div class="flex gap-2">
+                                                <a href="/employer/jobs/{{id}}/edit"
+                                                    class="text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                                    <i class="fas fa-edit mr-1"></i>Edit
+                                                </a>
+                                                <a href="/jobs/{{id}}"
+                                                    class="text-blue-600 hover:text-blue-700 font-medium text-sm"
+                                                    target="_blank">
+                                                    <i class="fas fa-external-link-alt mr-1"></i>View
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{else}}
+                                    <div class="text-center py-12">
+                                        <i class="fas fa-briefcase text-6xl text-gray-300 mb-4"></i>
+                                        <p class="text-gray-600 mb-4">Wala pang job posts.</p>
+                                        <a href="/employer/post-job"
+                                            class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3 rounded-full transition transform hover:scale-105">
+                                            <i class="fas fa-plus mr-2"></i>Post Your First Job
+                                        </a>
+                                    </div>
+                                    {{/each}}
+                                </div>
+                            </div>
+
+                            <!-- Recent Applications -->
+                            <div class="bg-white rounded-[30px] p-6 shadow-lg">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h2 class="text-2xl md:text-3xl font-medium text-gray-800">Mga Aplikante</h2>
+                                    <a href="/employer/applicants"
+                                        class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition flex items-center gap-2">
+                                        Tingnan Lahat <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+
+                                <div class="space-y-3">
+                                    {{#each recentApplications}}
+                                    <div
+                                        class="p-4 bg-gray-50 rounded-[20px] hover:bg-blue-50 transition-all duration-300">
+                                        <div class="flex items-center gap-4">
+                                            <img src="{{jobseeker.User.profileImage}}" alt="{{jobseeker.firstName}}"
+                                                class="w-12 h-12 rounded-full object-cover border-2 border-gray-200"
+                                                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ddd%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22/%3E%3Cpath d=%22M50 50c8.284 0 15-6.716 15-15s-6.716-15-15-15-15 6.716-15 15 6.716 15 15 15zM50 55c-11.046 0-33 5.536-33 16.5V80h66v-8.5C83 60.536 61.046 55 50 55z%22 fill=%22%23999%22/%3E%3C/svg%3E'">
+                                            <div class="flex-1">
+                                                <h3 class="font-bold text-gray-900">{{jobseeker.firstName}}
+                                                    {{jobseeker.lastName}}</h3>
+                                                <p class="text-sm text-gray-600">Applied for: <span
+                                                        class="font-medium">{{job.title}}</span></p>
+                                            </div>
+                                            <span
+                                                class="px-3 py-1 rounded-full text-xs font-bold {{#if (eq status 'pending')}}bg-yellow-100 text-yellow-700{{else}}{{#if (eq status 'accepted')}}bg-green-100 text-green-700{{else}}{{#if (eq status 'rejected')}}bg-red-100 text-red-700{{else}}bg-blue-100 text-blue-700{{/if}}{{/if}}{{/if}}">
+                                                {{status}}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    {{else}}
+                                    <div class="text-center py-8">
+                                        <i class="fas fa-user-clock text-5xl text-gray-300 mb-3"></i>
+                                        <p class="text-gray-600">Wala pang applicants.</p>
+                                    </div>
+                                    {{/each}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sidebar -->
+                        <div class="space-y-6">
+                            <!-- Quick Actions -->
+                            <div class="bg-white rounded-[30px] p-6 shadow-lg">
+                                <h3 class="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
+                                    <i class="fas fa-bolt text-yellow-500"></i>
+                                    Quick Actions
+                                </h3>
+                                <div class="space-y-3">
+                                    <a href="/employer/post-job"
+                                        class="flex items-center justify-center gap-3 p-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-full hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                                        <i class="fas fa-plus text-lg"></i>
+                                        <span class="font-bold">Post New Job</span>
+                                    </a>
+                                    <a href="/employer/jobs"
+                                        class="flex items-center gap-3 p-3 bg-gray-50 rounded-full hover:bg-emerald-50 transition-all duration-300 group">
+                                        <div
+                                            class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center group-hover:bg-emerald-600 transition">
+                                            <i
+                                                class="fas fa-briefcase text-emerald-600 group-hover:text-white transition"></i>
+                                        </div>
+                                        <span
+                                            class="text-sm font-medium text-gray-900 group-hover:text-emerald-600 transition">Manage
+                                            Jobs</span>
+                                    </a>
+                                    <a href="/employer/applicants"
+                                        class="flex items-center gap-3 p-3 bg-gray-50 rounded-full hover:bg-blue-50 transition-all duration-300 group">
+                                        <div
+                                            class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition">
+                                            <i class="fas fa-users text-blue-600 group-hover:text-white transition"></i>
+                                        </div>
+                                        <span
+                                            class="text-sm font-medium text-gray-900 group-hover:text-blue-600 transition">View
+                                            Applicants</span>
+                                    </a>
+                                    <a href="/employer/profile"
+                                        class="flex items-center gap-3 p-3 bg-gray-50 rounded-full hover:bg-purple-50 transition-all duration-300 group">
+                                        <div
+                                            class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center group-hover:bg-purple-600 transition">
+                                            <i
+                                                class="fas fa-building text-purple-600 group-hover:text-white transition"></i>
+                                        </div>
+                                        <span
+                                            class="text-sm font-medium text-gray-900 group-hover:text-purple-600 transition">Company
+                                            Profile</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Tips for Employers -->
+                            <div
+                                class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-[30px] p-6 shadow-lg border-2 border-yellow-200">
+                                <h3 class="font-bold text-xl text-gray-900 mb-3 flex items-center gap-2">
+                                    <i class="fas fa-lightbulb text-yellow-500 text-2xl"></i>
+                                    Hiring Tips
+                                </h3>
+                                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                                    Magsulat ng malinaw na job description at specific requirements para makakuha ng
+                                    qualified
+                                    applicants.
+                                </p>
+                                <a href="/employer/post-job"
+                                    class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition inline-flex items-center gap-2">
+                                    Post a Job Now <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <!-- Company Stats -->
+                            <div class="bg-white rounded-[30px] p-6 shadow-lg">
+                                <h3 class="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
+                                    <i class="fas fa-chart-bar text-emerald-600"></i>
+                                    Company Info
+                                </h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Industry</span>
+                                        <span class="text-sm font-bold text-gray-900">{{company.industry}}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Company Size</span>
+                                        <span class="text-sm font-bold text-gray-900">{{company.companySize}}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Location</span>
+                                        <span class="text-sm font-bold text-gray-900">{{company.city}}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Verified</span>
+                                        <span
+                                            class="text-sm font-bold {{#if company.isVerified}}text-green-600{{else}}text-gray-400{{/if}}">
+                                            {{#if company.isVerified}}<i
+                                                class="fas fa-check-circle mr-1"></i>Yes{{else}}<i
+                                                class="fas fa-times-circle mr-1"></i>No{{/if}}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+        </main>
     </div>
 
-    <footer class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-16 text-center mt-20">
+    <footer class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-16 text-center ml-64">
         <div class="container mx-auto px-6">
             <h3 class="text-3xl font-bold mb-4">Hanapin ang best talent sa Mindoro</h3>
             <p class="text-xl text-white/90 mb-8">Post your jobs and connect with qualified candidates</p>

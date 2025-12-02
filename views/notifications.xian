@@ -1,0 +1,38 @@
+{{> head }}
+{{> navbar }}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | JobHunt Mindoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Mga Notipikasyon</h1>
+            <p class="text-gray-600 mb-8">Tingnan ang lahat ng updates at alerts</p>
+
+            <!-- Notifications List -->
+            <div class="bg-white rounded-[30px] shadow-lg p-8">
+                <!-- Coming Soon Message -->
+                <div class="text-center py-20">
+                    <i class="fas fa-bell text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Walang Notifications</h3>
+                    <p class="text-gray-600">Babalik kayo dito kapag may bagong notifications</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{> footer }}
+</body>
+
+</html>

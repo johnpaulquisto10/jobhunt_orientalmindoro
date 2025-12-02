@@ -1,0 +1,196 @@
+{{> head }}
+{{> navbar }}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{company.name}} | JobHunt Mindoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="max-w-6xl mx-auto">
+            <!-- Company Header -->
+            <div
+                class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-[30px] shadow-lg p-8 md:p-12 text-white mb-8">
+                <div class="flex items-start gap-6">
+                    <div
+                        class="w-24 h-24 bg-white rounded-[20px] flex items-center justify-center text-emerald-600 text-4xl font-bold flex-shrink-0">
+                        {{#if company.logo}}
+                        <img src="{{company.logo}}" alt="{{company.name}}"
+                            class="w-full h-full object-cover rounded-[20px]">
+                        {{else}}
+                        {{substring company.name 0 1}}
+                        {{/if}}
+                    </div>
+                    <div class="flex-1">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-3">{{company.name}}</h1>
+                        <div class="flex flex-wrap gap-4 text-lg">
+                            {{#if company.industry}}
+                            <span><i class="fas fa-industry mr-2"></i>{{company.industry}}</span>
+                            {{/if}}
+                            {{#if company.location}}
+                            <span><i class="fas fa-map-marker-alt mr-2"></i>{{company.location}}</span>
+                            {{/if}}
+                            {{#if company.website}}
+                            <a href="{{company.website}}" target="_blank" class="hover:underline">
+                                <i class="fas fa-globe mr-2"></i>{{company.website}}
+                            </a>
+                            {{/if}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- About Company -->
+                    <div class="bg-white rounded-[30px] shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">Tungkol sa Kumpanya</h2>
+                        {{#if company.description}}
+                        <p class="text-gray-700 leading-relaxed">{{company.description}}</p>
+                        {{else}}
+                        <p class="text-gray-500 italic">Walang impormasyon tungkol sa kumpanya.</p>
+                        {{/if}}
+                    </div>
+
+                    <!-- Open Positions -->
+                    <div class="bg-white rounded-[30px] shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">Mga Bakanteng Posisyon</h2>
+
+                        {{#if jobs.length}}
+                        <div class="space-y-4">
+                            {{#each jobs}}
+                            <a href="/jobs/{{this.id}}"
+                                class="block bg-gray-50 hover:bg-gray-100 rounded-[20px] p-6 transition">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">{{this.title}}</h3>
+                                <div class="flex flex-wrap gap-4 text-gray-600">
+                                    <span><i class="fas fa-map-marker-alt mr-2"></i>{{this.location}}</span>
+                                    <span><i class="fas fa-briefcase mr-2"></i>{{this.type}}</span>
+                                    {{#if this.salary}}
+                                    <span><i class="fas fa-peso-sign mr-2"></i>{{this.salary}}</span>
+                                    {{/if}}
+                                </div>
+                                {{#if this.description}}
+                                <p class="text-gray-600 mt-3 line-clamp-2">{{this.description}}</p>
+                                {{/if}}
+                            </a>
+                            {{/each}}
+                        </div>
+                        {{else}}
+                        <div class="text-center py-12 text-gray-500">
+                            <i class="fas fa-briefcase text-6xl text-gray-300 mb-4"></i>
+                            <p class="text-xl">Walang available na posisyon sa ngayon</p>
+                        </div>
+                        {{/if}}
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Company Stats -->
+                    <div class="bg-white rounded-[30px] shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Company Stats</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Bakanteng Trabaho</span>
+                                <span class="text-2xl font-bold text-emerald-600">{{jobs.length}}</span>
+                            </div>
+                            {{#if company.employeeCount}}
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Bilang ng Empleyado</span>
+                                <span class="text-2xl font-bold text-emerald-600">{{company.employeeCount}}</span>
+                            </div>
+                            {{/if}}
+                            {{#if company.foundedYear}}
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Taon ng Pagtayo</span>
+                                <span class="text-2xl font-bold text-emerald-600">{{company.foundedYear}}</span>
+                            </div>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="bg-white rounded-[30px] shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            {{#if company.email}}
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-envelope text-emerald-600 text-xl mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-gray-900">Email</p>
+                                    <p class="text-gray-600">{{company.email}}</p>
+                                </div>
+                            </div>
+                            {{/if}}
+                            {{#if company.phone}}
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-phone text-emerald-600 text-xl mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-gray-900">Phone</p>
+                                    <p class="text-gray-600">{{company.phone}}</p>
+                                </div>
+                            </div>
+                            {{/if}}
+                            {{#if company.address}}
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-map-marker-alt text-emerald-600 text-xl mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-gray-900">Address</p>
+                                    <p class="text-gray-600">{{company.address}}</p>
+                                </div>
+                            </div>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    {{#if company.socialMedia}}
+                    <div class="bg-white rounded-[30px] shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Sundan Kami</h3>
+                        <div class="flex gap-3">
+                            {{#if company.socialMedia.facebook}}
+                            <a href="{{company.socialMedia.facebook}}" target="_blank"
+                                class="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            {{/if}}
+                            {{#if company.socialMedia.twitter}}
+                            <a href="{{company.socialMedia.twitter}}" target="_blank"
+                                class="w-12 h-12 bg-sky-500 hover:bg-sky-600 text-white rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            {{/if}}
+                            {{#if company.socialMedia.instagram}}
+                            <a href="{{company.socialMedia.instagram}}" target="_blank"
+                                class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            {{/if}}
+                            {{#if company.socialMedia.linkedin}}
+                            <a href="{{company.socialMedia.linkedin}}" target="_blank"
+                                class="w-12 h-12 bg-blue-700 hover:bg-blue-800 text-white rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                            {{/if}}
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{> footer }}
+</body>
+
+</html>

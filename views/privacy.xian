@@ -1,0 +1,197 @@
+{{> head }}
+{{> navbar }}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | JobHunt Mindoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Privacy Policy</h1>
+            <p class="text-gray-600 mb-8">Huling Update: Enero 2024</p>
+
+            <div class="bg-white rounded-[30px] shadow-lg p-8 space-y-8">
+                <!-- Introduction -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Panimula</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ang JobHunt Mindoro ay nangangako na protektahan ang inyong privacy at personal information.
+                        Ang Privacy Policy na ito ay naglalarawan kung paano namin kinokollect, ginagamit, at
+                        pinoprotektahan ang inyong data.
+                    </p>
+                </div>
+
+                <!-- Section 1 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Impormasyon na Kinokollect Namin</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        Kinokollect namin ang sumusunod na impormasyon:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li><strong>Personal Information:</strong> Pangalan, email address, phone number, edad, kasarian
+                        </li>
+                        <li><strong>Profile Information:</strong> Educational background, work experience, skills,
+                            resume</li>
+                        <li><strong>Location Data:</strong> Municipality o city kung saan kayo nakatira</li>
+                        <li><strong>Job Preferences:</strong> Trabahong hinahanap, preferred industries, salary
+                            expectations</li>
+                        <li><strong>Technical Data:</strong> IP address, browser type, device information</li>
+                        <li><strong>Usage Data:</strong> Kung paano ninyo ginagamit ang platform</li>
+                    </ul>
+                </div>
+
+                <!-- Section 2 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Paano Namin Ginagamit ang Inyong Data</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        Ginagamit namin ang inyong impormasyon para sa:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Mag-connect ng job seekers sa employers</li>
+                        <li>Magpadala ng job recommendations at updates</li>
+                        <li>Pagandahin ang platform experience</li>
+                        <li>Mag-analyze ng platform usage patterns</li>
+                        <li>Protektahan laban sa fraud at security threats</li>
+                        <li>Mag-comply sa legal requirements</li>
+                    </ul>
+                </div>
+
+                <!-- Section 3 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Pagbabahagi ng Impormasyon</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        <strong>Kailan namin ibinabahagi ang inyong data:</strong>
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li><strong>Sa Employers:</strong> Kapag nag-apply kayo sa job, makikita ng employer ang inyong
+                            profile at resume</li>
+                        <li><strong>Sa Service Providers:</strong> Third-party services na tumutulong sa platform
+                            operations (cloud hosting, email services)</li>
+                        <li><strong>Legal Requirements:</strong> Kapag kailangan ng court order o government request
+                        </li>
+                        <li><strong>Business Transfers:</strong> Kung ang JobHunt Mindoro ay ma-merge o ma-acquire ng
+                            ibang company</li>
+                    </ul>
+                    <p class="text-gray-700 leading-relaxed mt-3">
+                        <strong class="text-emerald-600">Hindi namin ibebenta ang inyong personal information sa
+                            advertisers o marketers.</strong>
+                    </p>
+                </div>
+
+                <!-- Section 4 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Data Security</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Gumagamit kami ng industry-standard security measures para protektahan ang inyong data:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4 mt-3">
+                        <li>Encrypted connections (HTTPS/SSL)</li>
+                        <li>Secure password hashing</li>
+                        <li>Regular security audits</li>
+                        <li>Access controls at authentication</li>
+                        <li>Data backup at disaster recovery</li>
+                    </ul>
+                </div>
+
+                <!-- Section 5 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Mga Karapatan Ninyo</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        Mayroon kayong karapatan na:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li><strong>Access:</strong> Makita ang lahat ng data na hawak namin tungkol sa inyo</li>
+                        <li><strong>Update:</strong> I-update o i-correct ang mali o outdated information</li>
+                        <li><strong>Delete:</strong> Hilingin ang pag-delete ng inyong account at data</li>
+                        <li><strong>Export:</strong> Kumuha ng kopya ng inyong data</li>
+                        <li><strong>Opt-out:</strong> Tumanggi sa marketing emails at notifications</li>
+                        <li><strong>Object:</strong> Mag-object sa certain data processing activities</li>
+                    </ul>
+                </div>
+
+                <!-- Section 6 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">6. Cookies at Tracking</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Gumagamit kami ng cookies para sa authentication, preferences, at analytics.
+                        Pwede ninyong i-disable ang cookies sa browser settings, pero baka mag-affect ito sa platform
+                        functionality.
+                    </p>
+                </div>
+
+                <!-- Section 7 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">7. Data Retention</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ire-retain namin ang inyong data hangga't active ang inyong account.
+                        Pagkatapos i-delete ang account, ire-retain pa rin namin ang ilang data para sa legal compliance
+                        (maximum 2 years),
+                        at pagkatapos ay permanente na itong ide-delete.
+                    </p>
+                </div>
+
+                <!-- Section 8 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">8. Children's Privacy</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ang JobHunt Mindoro ay para sa users na edad 15 at pataas. Hindi namin intentionally kinokollect
+                        ang data ng mga bata na wala pang 15 years old.
+                    </p>
+                </div>
+
+                <!-- Section 9 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">9. Mga Pagbabago sa Privacy Policy</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Pwede naming i-update ang Privacy Policy na ito from time to time.
+                        Aabisuhan namin kayo ng major changes sa email o platform notification.
+                    </p>
+                </div>
+
+                <!-- Section 10 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">10. Makipag-ugnayan Sa Amin</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Kung may tanong tungkol sa Privacy Policy o data privacy concerns:
+                    </p>
+                    <div class="mt-4 bg-gray-50 rounded-[20px] p-6 border-2 border-gray-200">
+                        <p class="text-gray-700">
+                            <i class="fas fa-envelope text-emerald-600 mr-2"></i>
+                            <strong>Email:</strong> privacy@jobhuntmindoro.com
+                        </p>
+                        <p class="text-gray-700 mt-2">
+                            <i class="fas fa-globe text-emerald-600 mr-2"></i>
+                            <strong>Contact Form:</strong> <a href="/contact"
+                                class="text-emerald-600 hover:text-emerald-700 font-bold">Contact Us Page</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Consent Box -->
+                <div class="border-t-2 border-gray-200 pt-8">
+                    <div class="bg-blue-50 rounded-[20px] p-6 border-2 border-blue-200">
+                        <p class="text-gray-700 leading-relaxed">
+                            <i class="fas fa-shield-alt text-blue-600 mr-2"></i>
+                            Sa paggamit ng JobHunt Mindoro, ikaw ay sumasang-ayon sa Privacy Policy na ito at sa paraan
+                            ng aming pag-handle ng inyong data.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{> footer }}
+</body>
+
+</html>

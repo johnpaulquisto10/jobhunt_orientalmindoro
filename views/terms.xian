@@ -1,0 +1,136 @@
+{{> head }}
+{{> navbar }}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | JobHunt Mindoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Mga Tuntunin ng Serbisyo</h1>
+            <p class="text-gray-600 mb-8">Huling Update: Enero 2024</p>
+
+            <div class="bg-white rounded-[30px] shadow-lg p-8 space-y-8">
+                <!-- Section 1 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Pagtanggap ng Mga Tuntunin</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Sa paggamit ng JobHunt Mindoro, sumasang-ayon ka sa mga tuntunin at kondisyon na nakalista dito.
+                        Kung hindi ka sumasang-ayon, mangyaring huwag gamitin ang platform na ito.
+                    </p>
+                </div>
+
+                <!-- Section 2 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Mga Responsibilidad ng User</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        Bilang user ng JobHunt Mindoro, ikaw ay nangangako na:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Magbibigay ng tumpak at totoo na impormasyon</li>
+                        <li>Hindi gagamit ng platform para sa illegal na aktibidad</li>
+                        <li>Respetuhin ang iba pang users at employers</li>
+                        <li>Huwag mag-post ng offensive o inappropriate na content</li>
+                        <li>Protektahan ang inyong account credentials</li>
+                    </ul>
+                </div>
+
+                <!-- Section 3 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Job Postings at Applications</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        <strong>Para sa Employers:</strong> Lahat ng job postings ay dapat legitimate at tumpak.
+                        Hindi pinapayagan ang mga fraudulent o misleading job listings.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        <strong>Para sa Job Seekers:</strong> Tumpak na dapat ang lahat ng impormasyon sa inyong profile
+                        at applications.
+                        Ang pagsisinungaling ay pwedeng maging dahilan ng suspension o ban.
+                    </p>
+                </div>
+
+                <!-- Section 4 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Privacy at Data Protection</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Pinoprotektahan namin ang inyong personal information ayon sa aming
+                        <a href="/privacy" class="text-emerald-600 hover:text-emerald-700 font-bold">Privacy Policy</a>.
+                        Ang inyong data ay hindi ibebenta o ibibigay sa third parties nang walang inyong pahintulot.
+                    </p>
+                </div>
+
+                <!-- Section 5 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Intellectual Property</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Lahat ng content sa JobHunt Mindoro ay pag-aari ng platform o ng respective users.
+                        Hindi pinapayagan ang unauthorized copying o distribution ng content.
+                    </p>
+                </div>
+
+                <!-- Section 6 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">6. Account Termination</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Kami ay may karapatang i-suspend o i-terminate ang account na lumalabag sa Terms of Service.
+                        Pwede ring i-delete ng user ang kanilang account anumang oras.
+                    </p>
+                </div>
+
+                <!-- Section 7 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">7. Limitation of Liability</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ang JobHunt Mindoro ay platform lamang na nag-connect ng employers at job seekers.
+                        Hindi kami responsable sa mga dispute, fraud, o injury na maaaring mangyari sa job hiring
+                        process.
+                    </p>
+                </div>
+
+                <!-- Section 8 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">8. Mga Pagbabago sa Terms</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Kami ay may karapatang baguhin ang Terms of Service anumang oras.
+                        Ang mga users ay aabisuhan ng mga major changes sa email o sa platform.
+                    </p>
+                </div>
+
+                <!-- Section 9 -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">9. Contact Information</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Kung may tanong tungkol sa Terms of Service, makipag-ugnayan sa amin sa
+                        <a href="/contact" class="text-emerald-600 hover:text-emerald-700 font-bold">Contact Page</a>
+                        o sa email: <strong>support@jobhuntmindoro.com</strong>
+                    </p>
+                </div>
+
+                <!-- Acceptance Box -->
+                <div class="border-t-2 border-gray-200 pt-8">
+                    <div class="bg-emerald-50 rounded-[20px] p-6 border-2 border-emerald-200">
+                        <p class="text-gray-700 leading-relaxed">
+                            <i class="fas fa-check-circle text-emerald-600 mr-2"></i>
+                            Sa paggamit ng JobHunt Mindoro, ikaw ay sumasang-ayon sa lahat ng Terms and Conditions na
+                            nakalista sa page na ito.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{> footer }}
+</body>
+
+</html>

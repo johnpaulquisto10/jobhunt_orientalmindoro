@@ -12,6 +12,12 @@ import { loginPage, registerPage, forgotPasswordPage, dashboardPage, loginUser, 
 import { browseJobs, jobDetail, applyJobPage, submitApplication, toggleSaveJob } from "../controllers/jobController.js";
 import { jobseekerDashboard, viewApplications, viewSavedJobs, profilePage, updateProfile } from "../controllers/jobseekerController.js";
 import { employerDashboard, viewJobs, postJobPage, createJob, editJobPage, updateJob, deleteJob, viewApplicants, updateApplicationStatus, profilePage as employerProfilePage, updateProfile as employerUpdateProfile } from "../controllers/employerController.js";
+import { adminDashboard, manageUsers, viewUserDetails, deleteUser, toggleUserStatus, manageJobs, deleteJob as adminDeleteJob, toggleJobApproval, viewReports } from "../controllers/adminController.js";
+import { contactPage, submitContact, termsPage, privacyPage } from "../controllers/pagesController.js";
+import { viewMessages } from "../controllers/messagesController.js";
+import { viewSettings, updateSettings } from "../controllers/settingsController.js";
+import { viewNotifications } from "../controllers/notificationsController.js";
+import { viewCompany } from "../controllers/companyController.js";
 import { requireAuth, requireRole, loadUser, guestOnly } from "../middleware/auth.js";
 
 const router = express.Router();
@@ -31,6 +37,7 @@ router.get("/logout", logoutUser);
 // Job Browsing (Public)
 router.get("/jobs", browseJobs);
 router.get("/jobs/:id", jobDetail);
+router.get("/company/:id", viewCompany);
 
 // Protected Routes - General Dashboard
 router.get("/dashboard", requireAuth, dashboardPage);
@@ -58,9 +65,27 @@ router.post("/employer/jobs/:id/delete", requireRole('employer'), deleteJob);
 router.get("/employer/applicants", requireRole('employer'), viewApplicants);
 router.post("/employer/applications/:id/update", requireRole('employer'), updateApplicationStatus);
 
-// Admin Routes (TODO: Implement)
-router.get("/admin/dashboard", requireRole('admin'), (req, res) => {
-  res.render("admin-dashboard", { title: "Admin Dashboard" });
-});
+// Admin Routes
+router.get("/admin/dashboard", requireRole('admin'), adminDashboard);
+router.get("/admin/users", requireRole('admin'), manageUsers);
+router.get("/admin/users/:id", requireRole('admin'), viewUserDetails);
+router.post("/admin/users/:id/delete", requireRole('admin'), deleteUser);
+router.post("/admin/users/:id/toggle-status", requireRole('admin'), toggleUserStatus);
+router.get("/admin/jobs", requireRole('admin'), manageJobs);
+router.post("/admin/jobs/:id/delete", requireRole('admin'), adminDeleteJob);
+router.post("/admin/jobs/:id/toggle-approval", requireRole('admin'), toggleJobApproval);
+router.get("/admin/reports", requireRole('admin'), viewReports);
+
+// Messages, Settings, Notifications Routes
+router.get("/messages", requireAuth, viewMessages);
+router.get("/settings", requireAuth, viewSettings);
+router.post("/settings", requireAuth, updateSettings);
+router.get("/notifications", requireAuth, viewNotifications);
+
+// Public Static Pages
+router.get("/contact", contactPage);
+router.post("/contact", submitContact);
+router.get("/terms", termsPage);
+router.get("/privacy", privacyPage);
 
 export default router;
