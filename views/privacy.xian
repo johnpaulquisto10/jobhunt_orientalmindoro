@@ -40,7 +40,8 @@
                     <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
                         <li><strong>Personal Information:</strong> Pangalan, email address, phone number, edad, kasarian
                         </li>
-                        <li><strong>Profile Information:</strong> Educational background, work experience, skills,
+                        <li><strong>Profile Information:</strong> Education level, work experience, skills, training
+                            certificates,
                             resume</li>
                         <li><strong>Location Data:</strong> Municipality o city kung saan kayo nakatira</li>
                         <li><strong>Job Preferences:</strong> Trabahong hinahanap, preferred industries, salary

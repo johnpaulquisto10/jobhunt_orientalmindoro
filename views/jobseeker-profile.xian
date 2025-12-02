@@ -128,19 +128,27 @@
                             <select name="educationLevel"
                                 class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-emerald-500 focus:outline-none transition-colors">
                                 <option value="">Select Level</option>
-                                <option value="High School" {{#if (eq jobseeker.educationLevel 'High School'
-                                    )}}selected{{/if}}>High School</option>
-                                <option value="College Undergraduate" {{#if (eq
-                                    jobseeker.educationLevel 'College Undergraduate' )}}selected{{/if}}>College
+                                <option value="Elementary Graduate" {{#if (eq
+                                    jobseeker.educationLevel 'Elementary Graduate' )}}selected{{/if}}>Elementary
+                                    Graduate</option>
+                                <option value="High School Undergraduate" {{#if (eq
+                                    jobseeker.educationLevel 'High School Undergraduate' )}}selected{{/if}}>High School
                                     Undergraduate</option>
-                                <option value="College Graduate" {{#if (eq jobseeker.educationLevel 'College Graduate'
-                                    )}}selected{{/if}}>College Graduate</option>
-                                <option value="Vocational" {{#if (eq jobseeker.educationLevel 'Vocational'
-                                    )}}selected{{/if}}>Vocational</option>
-                                <option value="Master's Degree" {{#if (eq jobseeker.educationLevel "Master's Degree"
-                                    )}}selected{{/if}}>Master's Degree</option>
-                                <option value="Doctorate" {{#if (eq jobseeker.educationLevel 'Doctorate'
-                                    )}}selected{{/if}}>Doctorate</option>
+                                <option value="High School Graduate" {{#if (eq
+                                    jobseeker.educationLevel 'High School Graduate' )}}selected{{/if}}>High School
+                                    Graduate</option>
+                                <option value="Senior High School Graduate" {{#if (eq
+                                    jobseeker.educationLevel 'Senior High School Graduate' )}}selected{{/if}}>Senior
+                                    High School Graduate</option>
+                                <option value="Vocational / TESDA Graduate" {{#if (eq
+                                    jobseeker.educationLevel 'Vocational / TESDA Graduate' )}}selected{{/if}}>Vocational
+                                    / TESDA Graduate</option>
+                                <option value="Technical Skills Training" {{#if (eq
+                                    jobseeker.educationLevel 'Technical Skills Training' )}}selected{{/if}}>Technical
+                                    Skills Training</option>
+                                <option value="Some College (Hindi Nagtapos)" {{#if (eq
+                                    jobseeker.educationLevel 'Some College (Hindi Nagtapos)' )}}selected{{/if}}>Some
+                                    College (Hindi Nagtapos)</option>
                             </select>
                         </div>
 

@@ -17,7 +17,7 @@ export const updateSettings = async (req, res) => {
     try {
         // TODO: Implement settings update logic
         // Update user preferences in database
-        
+
         req.session.message = {
             type: 'success',
             text: 'Matagumpay na na-update ang settings!'

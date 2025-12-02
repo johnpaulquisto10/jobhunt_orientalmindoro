@@ -87,9 +87,87 @@ export const jobDetail = async (req, res) => {
             }
         }
 
+        // Parse JSON fields
+        const jobData = job.toJSON();
+
+        // Parse responsibilities (stored as TEXT, could be JSON or plain text)
+        if (jobData.responsibilities) {
+            try {
+                jobData.responsibilities = JSON.parse(jobData.responsibilities);
+            } catch (e) {
+                // If not JSON, split by newlines or keep as single item array
+                jobData.responsibilities = jobData.responsibilities.split('\n').filter(r => r.trim());
+            }
+        } else {
+            jobData.responsibilities = [];
+        }
+
+        // Parse requirements (stored as TEXT, could be JSON or plain text)
+        if (jobData.requirements) {
+            try {
+                jobData.requirements = JSON.parse(jobData.requirements);
+            } catch (e) {
+                // If not JSON, split by newlines or keep as single item array
+                jobData.requirements = jobData.requirements.split('\n').filter(r => r.trim());
+            }
+        } else {
+            jobData.requirements = [];
+        }
+
+        // Parse skills (stored as skillsRequired TEXT field)
+        if (jobData.skillsRequired) {
+            try {
+                jobData.skills = JSON.parse(jobData.skillsRequired);
+            } catch (e) {
+                // If not JSON, split by commas
+                jobData.skills = jobData.skillsRequired.split(',').map(s => s.trim()).filter(s => s);
+            }
+        } else {
+            jobData.skills = [];
+        }
+
+        // Parse benefits (stored as TEXT, could be JSON or plain text)
+        if (jobData.benefits) {
+            try {
+                jobData.benefits = JSON.parse(jobData.benefits);
+            } catch (e) {
+                // If not JSON, split by newlines or commas
+                jobData.benefits = jobData.benefits.split('\n').filter(b => b.trim());
+            }
+        } else {
+            jobData.benefits = null;
+        }
+
+        // Format deadline
+        if (jobData.deadline) {
+            jobData.deadline = new Date(jobData.deadline).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Add time ago
+        const createdAt = new Date(jobData.createdAt);
+        const now = new Date();
+        const diffTime = Math.abs(now - createdAt);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 1) {
+            jobData.timeAgo = '1 day ago';
+        } else if (diffDays < 7) {
+            jobData.timeAgo = `${diffDays} days ago`;
+        } else if (diffDays < 30) {
+            const weeks = Math.floor(diffDays / 7);
+            jobData.timeAgo = weeks === 1 ? '1 week ago' : `${weeks} weeks ago`;
+        } else {
+            const months = Math.floor(diffDays / 30);
+            jobData.timeAgo = months === 1 ? '1 month ago' : `${months} months ago`;
+        }
+
         res.render("job-detail", {
             title: job.title,
-            job,
+            job: jobData,
             isSaved,
             hasApplied
         });

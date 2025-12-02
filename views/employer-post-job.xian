@@ -132,17 +132,49 @@
                                 <select id="category" name="category" required
                                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-[20px] focus:border-emerald-600 focus:outline-none transition">
                                     <option value="">Select Category</option>
-                                    <option value="IT">Information Technology</option>
-                                    <option value="Healthcare">Healthcare</option>
-                                    <option value="Education">Education</option>
-                                    <option value="Finance">Finance</option>
-                                    <option value="Hospitality">Hospitality</option>
-                                    <option value="Construction">Construction</option>
-                                    <option value="Manufacturing">Manufacturing</option>
-                                    <option value="Retail">Retail</option>
-                                    <option value="Agriculture">Agriculture</option>
-                                    <option value="Transportation">Transportation</option>
-                                    <option value="Other">Other</option>
+                                    <option value="Virtual Assistant">Virtual Assistant</option>
+                                    <option value="Customer Service Representative">Customer Service Representative
+                                    </option>
+                                    <option value="Chat Support">Chat Support</option>
+                                    <option value="Email Support">Email Support</option>
+                                    <option value="Data Entry Clerk">Data Entry Clerk</option>
+                                    <option value="Sales Associate">Sales Associate</option>
+                                    <option value="Cashier">Cashier</option>
+                                    <option value="Service Crew">Service Crew</option>
+                                    <option value="Barista">Barista</option>
+                                    <option value="Delivery Rider">Delivery Rider</option>
+                                    <option value="Courier">Courier</option>
+                                    <option value="Driver (Professional/Non-Pro)">Driver (Professional/Non-Pro)</option>
+                                    <option value="Warehouse Staff">Warehouse Staff</option>
+                                    <option value="Inventory Clerk">Inventory Clerk</option>
+                                    <option value="Production Worker">Production Worker</option>
+                                    <option value="Factory Worker">Factory Worker</option>
+                                    <option value="Housekeeper">Housekeeper</option>
+                                    <option value="Janitor">Janitor</option>
+                                    <option value="Caregiver">Caregiver</option>
+                                    <option value="Call Center Agent">Call Center Agent</option>
+                                    <option value="Online Seller">Online Seller</option>
+                                    <option value="Freelance Writer">Freelance Writer</option>
+                                    <option value="Graphic Designer">Graphic Designer</option>
+                                    <option value="Video Editor">Video Editor</option>
+                                    <option value="Social Media Manager">Social Media Manager</option>
+                                    <option value="Web Designer">Web Designer</option>
+                                    <option value="Repair Technician">Repair Technician</option>
+                                    <option value="Electrician (with TESDA)">Electrician (with TESDA)</option>
+                                    <option value="Welder (with TESDA)">Welder (with TESDA)</option>
+                                    <option value="Automotive Mechanic">Automotive Mechanic</option>
+                                    <option value="Carpenter">Carpenter</option>
+                                    <option value="Plumber">Plumber</option>
+                                    <option value="Security Guard">Security Guard</option>
+                                    <option value="Construction Helper">Construction Helper</option>
+                                    <option value="Receptionist">Receptionist</option>
+                                    <option value="Office Clerk">Office Clerk</option>
+                                    <option value="Stock Clerk">Stock Clerk</option>
+                                    <option value="Promodiser">Promodiser</option>
+                                    <option value="Waiter/Waitress">Waiter/Waitress</option>
+                                    <option value="Hotel Staff">Hotel Staff</option>
+                                    <option value="Cook / Kitchen Staff">Cook / Kitchen Staff</option>
+                                    <option value="Laundry Attendant">Laundry Attendant</option>
                                 </select>
                             </div>
 
@@ -153,11 +185,10 @@
                                 <select id="experienceLevel" name="experienceLevel" required
                                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-[20px] focus:border-emerald-600 focus:outline-none transition">
                                     <option value="">Select Experience Level</option>
-                                    <option value="entry">Entry Level</option>
-                                    <option value="mid">Mid Level</option>
-                                    <option value="senior">Senior Level</option>
-                                    <option value="manager">Manager</option>
-                                    <option value="executive">Executive</option>
+                                    <option value="entry">Entry Level / Walang Experience</option>
+                                    <option value="intermediate">Intermediate / May Kaunting Experience</option>
+                                    <option value="senior">Senior Level / Matagal na sa Trabaho</option>
+                                    <option value="executive">Executive / Manager</option>
                                 </select>
                             </div>
                         </div>

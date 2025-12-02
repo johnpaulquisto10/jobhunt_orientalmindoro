@@ -1,0 +1,150 @@
+{{> head }}
+
+<body class="bg-gray-50">
+    {{> employer-sidebar }}
+
+    <div class="ml-64 min-h-screen">
+        <div class="p-8">
+            <!-- Back Button -->
+            <a href="/employer/messages"
+                class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 mb-6 font-semibold">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Messages</span>
+            </a>
+
+            <!-- Profile Header -->
+            <div class="bg-white rounded-[30px] shadow-lg p-8 mb-6">
+                <div class="flex items-start gap-6">
+                    <img src="{{user.profileImage}}" alt="{{jobseeker.firstName}} {{jobseeker.lastName}}"
+                        class="w-32 h-32 rounded-full object-cover border-4 border-emerald-500 shadow-lg"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%2310B981%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23f3f4f6%22/%3E%3Cpath d=%22M50 50c8.284 0 15-6.716 15-15s-6.716-15-15-15-15 6.716-15 15 6.716 15 15 15zM50 55c-11.046 0-33 5.536-33 16.5V80h66v-8.5C83 60.536 61.046 55 50 55z%22 fill=%22%2310B981%22/%3E%3C/svg%3E'">
+                    <div class="flex-1">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-2">{{jobseeker.firstName}} {{jobseeker.lastName}}
+                        </h1>
+                        <div class="flex flex-wrap gap-4 text-gray-600 mb-4">
+                            {{#if jobseeker.phone}}
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-phone text-emerald-600"></i>
+                                <span>{{jobseeker.phone}}</span>
+                            </div>
+                            {{/if}}
+                            {{#if user.email}}
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-envelope text-emerald-600"></i>
+                                <span>{{user.email}}</span>
+                            </div>
+                            {{/if}}
+                            {{#if jobseeker.location}}
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt text-emerald-600"></i>
+                                <span>{{jobseeker.location}}</span>
+                            </div>
+                            {{/if}}
+                        </div>
+                        {{#if jobseeker.bio}}
+                        <p class="text-gray-700 leading-relaxed">{{jobseeker.bio}}</p>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="bg-white rounded-[30px] shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-id-card text-emerald-600"></i>
+                    Personal Information
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {{#if jobseeker.dateOfBirth}}
+                    <div>
+                        <label class="text-sm font-semibold text-gray-600 block mb-1">Date of Birth</label>
+                        <p class="text-gray-900">{{jobseeker.dateOfBirth}}</p>
+                    </div>
+                    {{/if}}
+                    {{#if jobseeker.gender}}
+                    <div>
+                        <label class="text-sm font-semibold text-gray-600 block mb-1">Gender</label>
+                        <p class="text-gray-900">{{jobseeker.gender}}</p>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+
+            <!-- Skills & Experience -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Skills -->
+                {{#if jobseeker.skills}}
+                <div class="bg-white rounded-[30px] shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-tools text-emerald-600"></i>
+                        Skills
+                    </h2>
+                    <div class="flex flex-wrap gap-2">
+                        {{#each (split jobseeker.skills ',')}}
+                        <span class="px-4 py-2 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
+                            {{this}}
+                        </span>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+
+                <!-- Experience -->
+                {{#if jobseeker.experience}}
+                <div class="bg-white rounded-[30px] shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-briefcase text-emerald-600"></i>
+                        Experience
+                    </h2>
+                    <p class="text-gray-900">{{jobseeker.experience}}</p>
+                </div>
+                {{/if}}
+            </div>
+
+            <!-- Education -->
+            {{#if jobseeker.education}}
+            <div class="bg-white rounded-[30px] shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-graduation-cap text-emerald-600"></i>
+                    Education
+                </h2>
+                <p class="text-gray-900">{{jobseeker.education}}</p>
+            </div>
+            {{/if}}
+
+            <!-- Application History -->
+            {{#if applications}}
+            <div class="bg-white rounded-[30px] shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-history text-emerald-600"></i>
+                    Recent Applications
+                </h2>
+                <div class="space-y-4">
+                    {{#each applications}}
+                    <div
+                        class="flex items-center justify-between p-4 border-2 border-gray-100 rounded-2xl hover:border-emerald-200 transition">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-900">{{job.title}}</h3>
+                            <p class="text-gray-600 text-sm">{{job.company.companyName}}</p>
+                            <p class="text-xs text-gray-500 mt-1">
+                                Applied: {{formatDate appliedAt}}
+                            </p>
+                        </div>
+                        <span class="px-4 py-2 rounded-full text-sm font-semibold
+                            {{#if (eq status 'pending')}}bg-yellow-100 text-yellow-800{{/if}}
+                            {{#if (eq status 'accepted')}}bg-green-100 text-green-800{{/if}}
+                            {{#if (eq status 'rejected')}}bg-red-100 text-red-800{{/if}}">
+                            {{capitalize status}}
+                        </span>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+
+    {{> footer }}
+</body>
+
+</html>

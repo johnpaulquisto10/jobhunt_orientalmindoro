@@ -97,6 +97,8 @@ hbs.registerHelper('formatDate', function (date) {
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "xian");
+
+// Register partials synchronously before starting the server
 const partialsDir = path.join(__dirname, "views/partials");
 fs.readdir(partialsDir, (err, files) => {
   if (err) {
@@ -110,14 +112,9 @@ fs.readdir(partialsDir, (err, files) => {
       const partialName = file.replace('.xian', '');
       const fullPath = path.join(partialsDir, file);
 
-      fs.readFile(fullPath, 'utf8', (err, content) => {
-        if (err) {
-          console.error(`❌ Failed to read partial: ${file}`, err);
-          return;
-        }
-        hbs.registerPartial(partialName, content);
-
-      });
+      const content = fs.readFileSync(fullPath, 'utf8');
+      hbs.registerPartial(partialName, content);
+      console.log(`✅ Registered partial: ${partialName}`);
     });
 });
 

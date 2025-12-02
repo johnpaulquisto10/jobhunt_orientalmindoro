@@ -20,7 +20,7 @@
                 <a href="/jobs" class="nav-link">Browse Jobs</a>
                 <a href="/jobseeker/saved-jobs" class="nav-link">Saved Jobs</a>
                 <a href="/jobseeker/applications" class="nav-link">My Applications</a>
-                <a href="/messages" class="nav-link relative">
+                <a href="/jobseeker/messages" class="nav-link relative">
                     Messages
                     {{#if unreadMessages}}
                     <span
@@ -33,7 +33,7 @@
                 <a href="/employer/jobs" class="nav-link">My Job Posts</a>
                 <a href="/employer/post-job" class="btn btn-primary btn-sm">Post a Job</a>
                 <a href="/employer/applicants" class="nav-link">Applicants</a>
-                <a href="/messages" class="nav-link relative">
+                <a href="/employer/messages" class="nav-link relative">
                     Messages
                     {{#if unreadMessages}}
                     <span
@@ -158,14 +158,13 @@
             <a href="/jobseeker/saved-jobs" class="block nav-link">Saved Jobs</a>
             <a href="/jobseeker/applications" class="block nav-link">My Applications</a>
             <a href="/jobseeker/profile" class="block nav-link">My Profile</a>
-            <a href="/messages" class="block nav-link">Messages</a>
+            <a href="/jobseeker/messages" class="block nav-link">Messages</a>
             {{/if}}
             {{#if (eq user.role 'employer')}}
             <a href="/employer/jobs" class="block nav-link">My Job Posts</a>
             <a href="/employer/post-job" class="block nav-link">Post a Job</a>
             <a href="/employer/applicants" class="block nav-link">Applicants</a>
-            <a href="/employer/profile" class="block nav-link">Company Profile</a>
-            <a href="/messages" class="block nav-link">Messages</a>
+            <a href="/employer/messages" class="block nav-link">Messages</a>
             {{/if}}
             {{#if (eq user.role 'admin')}}
             <a href="/admin/dashboard" class="block nav-link">Dashboard</a>

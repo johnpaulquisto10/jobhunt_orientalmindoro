@@ -9,6 +9,49 @@ import { Jobseeker, Application, SavedJob, Job, Company, User, sequelize } from 
 
 await sequelize.sync();
 
+// View Jobseeker Public Profile (for employers)
+export const viewJobseekerProfile = async (req, res) => {
+    try {
+        const jobseekerId = req.params.id;
+
+        const jobseeker = await Jobseeker.findOne({
+            where: { userId: jobseekerId },
+            include: [{ model: User, as: 'User' }]
+        });
+
+        if (!jobseeker) {
+            req.flash('error_msg', 'Profile not found');
+            return res.redirect('/employer/messages');
+        }
+
+        // Get applications for this jobseeker
+        const applications = await Application.findAll({
+            where: { jobseekerId: jobseeker.id },
+            include: [
+                {
+                    model: Job,
+                    as: 'job',
+                    include: [{ model: Company, as: 'company' }]
+                }
+            ],
+            order: [['appliedAt', 'DESC']],
+            limit: 10
+        });
+
+        res.render('jobseeker-profile-view', {
+            title: `${jobseeker.firstName} ${jobseeker.lastName}`,
+            activePage: 'messages',
+            jobseeker,
+            user: jobseeker.User,
+            applications
+        });
+    } catch (error) {
+        console.error('Error viewing jobseeker profile:', error);
+        req.flash('error_msg', 'Error loading profile');
+        res.redirect('/employer/messages');
+    }
+};
+
 // Jobseeker Dashboard
 export const jobseekerDashboard = async (req, res) => {
     try {

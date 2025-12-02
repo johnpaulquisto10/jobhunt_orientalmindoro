@@ -23,9 +23,12 @@
                 <i class="fas fa-chart-line w-5"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="/employer/profile" class="sidebar-link {{#if (eq activePage 'profile')}}active{{/if}}">
-                <i class="fas fa-building w-5"></i>
-                <span>Company Profile</span>
+            <a href="/employer/messages" class="sidebar-link {{#if (eq activePage 'messages')}}active{{/if}}">
+                <i class="fas fa-comments w-5"></i>
+                <span>Messages</span>
+                {{#if unreadMessages}}
+                <span class="ml-auto bg-emerald-500 text-white text-xs px-2 py-1 rounded-full">{{unreadMessages}}</span>
+                {{/if}}
             </a>
             <a href="/employer/jobs" class="sidebar-link {{#if (eq activePage 'jobs')}}active{{/if}}">
                 <i class="fas fa-briefcase w-5"></i>

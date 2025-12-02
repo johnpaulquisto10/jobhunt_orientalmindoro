@@ -10,11 +10,11 @@ import express from "express";
 import { homePage } from "../controllers/homeController.js";
 import { loginPage, registerPage, forgotPasswordPage, dashboardPage, loginUser, registerUser, logoutUser } from "../controllers/authController.js";
 import { browseJobs, jobDetail, applyJobPage, submitApplication, toggleSaveJob } from "../controllers/jobController.js";
-import { jobseekerDashboard, viewApplications, viewSavedJobs, profilePage, updateProfile } from "../controllers/jobseekerController.js";
+import { jobseekerDashboard, viewApplications, viewSavedJobs, profilePage, updateProfile, viewJobseekerProfile } from "../controllers/jobseekerController.js";
 import { employerDashboard, viewJobs, postJobPage, createJob, editJobPage, updateJob, deleteJob, viewApplicants, updateApplicationStatus, profilePage as employerProfilePage, updateProfile as employerUpdateProfile } from "../controllers/employerController.js";
 import { adminDashboard, manageUsers, viewUserDetails, deleteUser, toggleUserStatus, manageJobs, deleteJob as adminDeleteJob, toggleJobApproval, viewReports } from "../controllers/adminController.js";
 import { contactPage, submitContact, termsPage, privacyPage } from "../controllers/pagesController.js";
-import { viewMessages } from "../controllers/messagesController.js";
+import { viewMessages, employerMessagesPage, jobseekerMessagesPage, employerSendMessage, jobseekerSendMessage } from "../controllers/messagesController.js";
 import { viewSettings, updateSettings } from "../controllers/settingsController.js";
 import { viewNotifications } from "../controllers/notificationsController.js";
 import { viewCompany } from "../controllers/companyController.js";
@@ -44,6 +44,9 @@ router.get("/dashboard", requireAuth, dashboardPage);
 
 // Jobseeker Routes
 router.get("/jobseeker/dashboard", requireRole('jobseeker'), jobseekerDashboard);
+router.get("/jobseeker/messages", requireRole('jobseeker'), jobseekerMessagesPage);
+router.post("/jobseeker/messages/send", requireRole('jobseeker'), jobseekerSendMessage);
+router.get("/jobseeker/profile/:id", requireAuth, viewJobseekerProfile);
 router.get("/jobseeker/profile", requireRole('jobseeker'), profilePage);
 router.post("/jobseeker/profile", requireRole('jobseeker'), updateProfile);
 router.get("/jobseeker/applications", requireRole('jobseeker'), viewApplications);
@@ -54,8 +57,8 @@ router.post("/jobs/:id/save", requireRole('jobseeker'), toggleSaveJob);
 
 // Employer Routes
 router.get("/employer/dashboard", requireRole('employer'), employerDashboard);
-router.get("/employer/profile", requireRole('employer'), employerProfilePage);
-router.post("/employer/profile", requireRole('employer'), employerUpdateProfile);
+router.get("/employer/messages", requireRole('employer'), employerMessagesPage);
+router.post("/employer/messages/send", requireRole('employer'), employerSendMessage);
 router.get("/employer/jobs", requireRole('employer'), viewJobs);
 router.get("/employer/post-job", requireRole('employer'), postJobPage);
 router.post("/employer/post-job", requireRole('employer'), createJob);
